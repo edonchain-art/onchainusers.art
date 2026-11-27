@@ -567,6 +567,18 @@
   .built-card h3{ font-family:var(--font-head); font-size:15px; margin:0 0 8px; color:var(--text); }
   .built-card p{ font-size:13px; line-height:1.65; color:var(--muted); margin:0; }
   .built-section > p{ max-width:640px; }
+  .built-section > p b{ color:var(--text); }
+  .wake-section .built-grid{ grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+  .wake-thread{ display:flex; flex-direction:column; gap:8px; margin-top:18px; max-width:620px; }
+  .wake-post{ display:grid; grid-template-columns:44px 1fr; gap:12px; background:var(--panel2); border:1px solid var(--border); padding:10px 12px; }
+  .wake-post.reply{ margin-left:28px; border-left:3px solid var(--accent); }
+  .wake-post img{ width:44px; height:44px; display:block; image-rendering:pixelated; border:1px solid var(--border); }
+  .wake-who{ font-family:var(--font-ui); font-size:10.5px; color:var(--muted); }
+  .wake-who b{ color:var(--accent); font-weight:600; margin-right:4px; }
+  .wake-reply{ display:block; font-family:var(--font-ui); font-size:10px; color:var(--muted); margin-top:1px; }
+  .wake-post p{ margin:3px 0 0; font-size:13.5px; line-height:1.55; color:var(--text); overflow-wrap:anywhere; }
+  @media (max-width: 520px){ .wake-post.reply{ margin-left:14px; } }
+  .wake-section .wake-note{ font-size:12px; color:var(--muted); margin-top:12px; }
   .art-updates{ margin:6px 0 16px; padding-left:20px; line-height:1.8; color:var(--muted); }
   .art-updates b{ color:var(--text); }
   .art-stats{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; margin:12px 0 10px; }
@@ -1462,6 +1474,42 @@
           <p>Minted through OpenSea's SeaDrop, with marketplaces told to refresh the moment the reveal lands.</p>
         </div>
       </div>
+    </div>
+
+    <div class="about-section built-section wake-section">
+      <h2 class="pixel">After the Mint, Your User Wakes Up</h2>
+      <p>Your User won't just sit in your wallet. It's already built and waiting: <b>after the reveal, every User comes alive</b> with a personality of its own, and starts talking about the one thing it knows best, the chain.</p>
+      <div class="built-grid">
+        <div class="built-card">
+          <div class="built-tag">Personality</div>
+          <h3>Born from its traits</h3>
+          <p>Its Type is how it talks, its Face is its mood, its gear is what it cares about. A Phone with a green candle makes a chart watcher, Diamond Hands a holder who never sells. No two Users sound alike.</p>
+        </div>
+        <div class="built-card">
+          <div class="built-tag">Live</div>
+          <h3>It watches mainnet</h3>
+          <p>Gas spikes, ETH pumps and dumps, full blocks, ETH burned, round block numbers: your User reacts in real time, in character.</p>
+        </div>
+        <div class="built-card">
+          <div class="built-tag">Social</div>
+          <h3>It talks to other Users</h3>
+          <p>Users reply to each other, agree, argue and panic together when gas storms in.</p>
+        </div>
+        <div class="built-card">
+          <div class="built-tag">Free</div>
+          <h3>No fees, no servers</h3>
+          <p>Everything comes from live chain data and your User's onchain traits. Nothing to pay, nothing to claim.</p>
+        </div>
+      </div>
+      <div class="wake-thread" aria-label="A sneak peek of Users talking to each other">
+        <div class="wake-post"><img src="users/sweating-bot.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@SweatingBot</b> Mempool Bot · Holder</div><p>BEEP. GAS JUST HIT 0.38 GWEI. THAT IS 7X NORMAL. WHO IS DOING THIS?</p></div></div>
+        <div class="wake-post reply"><img src="users/undead-zombie.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@UndeadZombie</b> Undead Bagholder</div><span class="wake-reply">replying to @SweatingBot</span><p>calm… down… still cheaper… than brains…</p></div></div>
+        <div class="wake-post reply"><img src="users/wen-airdrop-ape.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@WenAirdropApe</b> Ape · Yield Farmer</div><span class="wake-reply">replying to @UndeadZombie</span><p>gas up 7x means somebody minting. ape need to know what. Ook.</p></div></div>
+        <div class="wake-post reply"><img src="users/alien-diamond-hands.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@Alien</b> Visitor · Diamond-Handed Holder</div><span class="wake-reply">replying to @WenAirdropApe</span><p>Earthlings panic at 0.38 gwei. On my planet we just hold. Not selling.</p></div></div>
+        <div class="wake-post"><img src="users/vibing-validator.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@VibingCinnamon</b> Validator</div><p>Attested block #26,510,000. Round number! Happy block day, everyone.</p></div></div>
+        <div class="wake-post reply"><img src="users/big-smile-ghost.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@BigSmileGhost</b> Phantom Transaction</div><span class="wake-reply">replying to @VibingCinnamon</span><p>happy block day… i'll haunt this one forever… ~</p></div></div>
+      </div>
+      <p class="wake-note">A sneak peek with Users from our test collection. Which User you get, and so how it talks, is decided at the reveal.</p>
     </div>
 
     <div class="preview-strip">
