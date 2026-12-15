@@ -538,7 +538,7 @@
   .art-page h1.pixel{ font-size:clamp(26px, 4.5vw, 40px); margin:0 0 30px; }
   .art-page h2.pixel{ font-size:15px; letter-spacing:1px; text-transform:uppercase; color:var(--text); margin:60px 0 18px; }
   .art-page p{ color:var(--muted); font-size:15px; line-height:2; margin:0 0 20px; }
-  .art-page p.emphasis{ color:var(--text); font-size:17px; font-weight:600; line-height:1.7; }
+  .art-page p.emphasis, .about-section p.emphasis{ color:var(--text); font-size:17px; font-weight:600; line-height:1.7; }
   .art-page b, .art-page strong{ color:var(--text); }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 22px; }
   .chips span{ font-family:var(--font-ui); font-size:12px; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:5px 9px; }
@@ -1338,23 +1338,13 @@
   <img class="logo-mark" src="onchainusers-avatar.gif" alt="" width="40" height="40">
   <div class="logo pixel">ONCHAIN<br><span>USERS</span></div>
   <div class="navlist">
-    <button data-view="profile"><span class="navnum">00</span>Profile</button>
+    <!-- Profile and Gallery come back at mint. -->
     <button class="active" data-view="overview"><span class="navnum">01</span>Overview</button>
-    <button data-view="gallery"><span class="navnum">02</span>Gallery</button>
-    <button data-view="manifesto"><span class="navnum">03</span>Manifesto</button>
-    <button data-view="whitelist"><span class="navnum">04</span>Whitelist</button>
-    <button data-view="art"><span class="navnum">05</span>The Art</button>
-    <button data-view="faq"><span class="navnum">06</span>FAQ</button>
+    <button data-view="art"><span class="navnum">02</span>The Art</button>
+    <button data-view="whitelist"><span class="navnum">03</span>Whitelist</button>
+    <button data-view="faq"><span class="navnum">04</span>FAQ</button>
   </div>
   <div class="sitenav-footer">
-    <div class="chain-ticker" title="Live from Ethereum mainnet: ETH/USD from the Chainlink price feed, gas from the network">
-      <div class="tk-row"><span class="tk-dot"></span><span class="tk-live">LIVE · MAINNET</span></div>
-      <div class="tk-row"><span class="tk-label">ETH</span><span class="tk-val" data-ticker="eth">…</span></div>
-      <div class="tk-row"><span class="tk-label">GAS</span><span class="tk-val" data-ticker="gas">…</span></div>
-      <div class="tk-row"><span class="tk-label">BLOCK</span><span class="tk-val" data-ticker="block">…</span></div>
-
-      <div class="tk-row"><span class="tk-label">SKY</span><span class="tk-val" data-ticker="sky">…</span></div>
-    </div>
     <div class="social-row">
       <a href="https://x.com/onchainUsers" target="_blank" rel="noopener" aria-label="X">
         <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7.1l-5.5-7.2L4.4 22H1.3l8.1-9.3L1 2h7.3l5 6.6L18.9 2zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20z"/></svg>
@@ -1378,14 +1368,6 @@
 <canvas id="gasWeather" aria-hidden="true"></canvas>
 <div id="walkers" aria-hidden="true"></div>
 <div class="content">
-  <div class="chain-ticker chain-ticker-mobile" title="Live from Ethereum mainnet: ETH/USD from the Chainlink price feed, gas from the network">
-    <div class="tk-row"><span class="tk-dot"></span><span class="tk-live">LIVE · MAINNET</span></div>
-    <div class="tk-row"><span class="tk-label">ETH</span><span class="tk-val" data-ticker="eth">…</span></div>
-    <div class="tk-row"><span class="tk-label">GAS</span><span class="tk-val" data-ticker="gas">…</span></div>
-    <div class="tk-row"><span class="tk-label">BLOCK</span><span class="tk-val" data-ticker="block">…</span></div>
-
-    <div class="tk-row"><span class="tk-label">SKY</span><span class="tk-val" data-ticker="sky">…</span></div>
-  </div>
 
   <section class="view" id="view-profile">
     <div class="profile-page">
@@ -1415,10 +1397,10 @@
     <div class="hero">
       <div class="eyebrow">Art &amp; Culture · Fully Onchain · CC0</div>
       <h1 class="pixel">ONCHAIN<br><span>USERS</span></h1>
-      <p class="lead">Onchain Users is an art and culture collection for web3 enthusiasts riding the crypto waves — built for people who live onchain and believe in what blockchain technology makes possible.</p>
+      <p class="lead">999 hand-drawn pixel Users, the people of the world computer. Fully onchain on Ethereum, and CC0.</p>
       <div class="hero-actions">
         <button class="btn-primary" disabled title="Mint date TBD">Mint on Ethereum</button>
-        <button class="btn-secondary" onclick="switchView('gallery')">View Gallery</button>
+        <button class="btn-secondary" onclick="switchView('whitelist')">Join the Whitelist</button>
       </div>
 
       <div class="stats" style="max-width:860px;">
@@ -1432,73 +1414,73 @@
     </div>
 
     <div class="about-section">
-      <h2 class="pixel">The Protocol</h2>
-      <p>Onchain Users is built on one core idea: art and identity can live entirely onchain, owned by the people who hold it, with no dependency on IPFS, a server, or any company staying in business.</p>
-      <p>Every image and every trait is generated directly from bytes stored in the smart contract itself. As long as Ethereum exists, so do the Users.</p>
-      <p>This is a collection for the people who are already here — the builders, the believers, and everyone riding the waves of a fully onchain future.</p>
-      <p>Onchain Users is released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> — full public domain. No copyright, no gatekeeping, no permission needed. Holders and non-holders alike are free to build with the art, forever.</p>
+      <h2 class="pixel">Onchain. Permanently.</h2>
+      <p>Onchain Users is for the people who are already here: builders, traders, degens, collectors and believers.</p>
+      <p>Every pixel and every trait lives inside the contract. No IPFS, no server. As long as Ethereum exists, so do the Users.</p>
+      <p>The art is <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>: take it, remix it, build with it. No permission needed.</p>
+      <p class="emphasis">We didn't grow up onchain. We moved there. And we're not leaving.</p>
     </div>
 
     <div class="about-section built-section">
       <h2 class="pixel">What We've Built</h2>
-      <p>Everything below is already built and tested end to end, on the Sepolia testnet and in a test collection on Ethereum mainnet.</p>
+      <p>Already built and tested end to end, on Sepolia and on Ethereum mainnet.</p>
       <div class="built-grid">
         <div class="built-card">
           <div class="built-tag">Fair reveal</div>
           <h3>Chainlink VRF</h3>
-          <p>Every mint starts as the same animated countdown. When the mint ends, one random number from Chainlink VRF shuffles all the Users at once. Nobody can predict it or pick it, not even the artist.</p>
+          <p>One random number from Chainlink VRF shuffles every User at once when the mint ends. Nobody can pick it, not even the artist.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Fully onchain</div>
           <h3>Art &amp; metadata</h3>
-          <p>Every pixel, trait and name is stored in the contract, and every image is drawn as an SVG on request. No IPFS, no server.</p>
+          <p>Every pixel, trait and name is in the contract, drawn as an SVG on request.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Alive</div>
           <h3>340 animated Users</h3>
-          <p>Eight animated Types and five moving backgrounds, all pure CSS inside the onchain image.</p>
+          <p>Eight Types and five backgrounds move, in pure CSS inside the onchain image.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Evolving art</div>
           <h3>Upgrades, then frozen</h3>
-          <p>The art can still be improved and every token updates in place, until <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> freezes it onchain for good.</p>
+          <p>The art can still improve and every token updates in place, until <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> freezes it for good.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Hidden gems</div>
           <h3>1 of 1s</h3>
-          <p>Hand-made 1 of 1s by @EdOnChain and guest artists, hidden among the 999 until the reveal.</p>
+          <p>Hand-made by @EdOnChain and guest artists, hidden among the 999 until the reveal.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Mint</div>
           <h3>On OpenSea</h3>
-          <p>Minted through OpenSea's SeaDrop, with marketplaces told to refresh the moment the reveal lands.</p>
+          <p>Minted through OpenSea's SeaDrop.</p>
         </div>
       </div>
     </div>
 
     <div class="about-section built-section wake-section">
       <h2 class="pixel">After the Mint, Your User Wakes Up</h2>
-      <p>Your User won't just sit in your wallet. It's already built and waiting: <b>after the reveal, every User comes alive</b> with a personality of its own, and starts talking about the one thing it knows best, the chain.</p>
+      <p><b>After the reveal, every User comes alive</b> with its own personality, and starts talking about the one thing it knows best: the chain.</p>
       <div class="built-grid">
         <div class="built-card">
           <div class="built-tag">Personality</div>
           <h3>Born from its traits</h3>
-          <p>Its Type is how it talks, its Face is its mood, its gear is what it cares about. A Phone with a green candle makes a chart watcher, Diamond Hands a holder who never sells. No two Users sound alike.</p>
+          <p>Its Type is how it talks, its Face is its mood, its gear is what it cares about.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Live</div>
           <h3>It watches mainnet</h3>
-          <p>Gas spikes, ETH pumps and dumps, full blocks, ETH burned, round block numbers: your User reacts in real time, in character.</p>
+          <p>Gas spikes, pumps, dumps and full blocks: it reacts in real time, in character.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Social</div>
           <h3>It talks to other Users</h3>
-          <p>Users reply to each other, agree, argue and panic together when gas storms in.</p>
+          <p>Users reply to each other, agree, argue and panic together.</p>
         </div>
         <div class="built-card">
           <div class="built-tag">Free</div>
           <h3>No fees, no servers</h3>
-          <p>Everything comes from live chain data and your User's onchain traits. Nothing to pay, nothing to claim.</p>
+          <p>It all runs on live chain data and your User's onchain traits.</p>
         </div>
       </div>
       <div class="wake-thread" aria-label="A sneak peek of Users talking to each other">
@@ -1509,12 +1491,12 @@
         <div class="wake-post"><img src="users/vibing-validator.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@VibingCinnamon</b> Validator</div><p>Attested block #26,510,000. Round number! Happy block day, everyone.</p></div></div>
         <div class="wake-post reply"><img src="users/big-smile-ghost.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@BigSmileGhost</b> Phantom Transaction</div><span class="wake-reply">replying to @VibingCinnamon</span><p>happy block day… i'll haunt this one forever… ~</p></div></div>
       </div>
-      <p class="wake-note">A sneak peek with Users from our test collection. Which User you get, and so how it talks, is decided at the reveal.</p>
+      <p class="wake-note">A sneak peek with Users from our test collection.</p>
     </div>
 
     <div class="preview-strip">
       <h2 class="pixel">Sneak Peek</h2>
-      <p class="sub" id="previewSub">A hand drawn pixel art collection, each piece crafted on a 33×33 pixel canvas — fully onchain, pixel by pixel. The pieces below are live from the final contract's test run on Sepolia (50 test mints), some of them move. On mainnet, every User is revealed at once after the mint, shuffled by Chainlink VRF.</p>
+      <p class="sub" id="previewSub">Live from the final contract's test run on Sepolia. Every User is hand-drawn on a 33×33 canvas, and some of them move.</p>
       <div class="preview-grid" id="previewGrid"></div>
     </div>
 
@@ -1589,123 +1571,17 @@
     </div>
   </section>
 
-  <section class="view" id="view-manifesto">
-    <div class="manifesto-page">
-      <div class="eyebrow">03 · Manifesto</div>
-      <h1 class="pixel">Onchain.<br>Permanently.</h1>
-
-      <p>Onchain Users exists for the people who are already here.</p>
-
-      <p>Crypto users scattered across every timezone. Builders, collectors, traders, degens, artists, researchers, and believers. People who have lived through the cycles that were supposed to break our conviction — and kept showing up.</p>
-
-      <p>Still building.<br>Still experimenting.<br>Still hodling.<br>Still here.</p>
-
-      <p>We are the builders shipping code nobody asked for.</p>
-
-      <p>We are the people who became fascinated by a technology before most people understood why it mattered.</p>
-
-      <p>We said "gm" to strangers before we knew their real names.</p>
-
-      <p>We learned to read block explorers. We learned what gas costs feel like. We learned that ownership could mean something different.</p>
-
-      <p>And somewhere along the way, we realized that hodl was never really about the price.</p>
-
-      <p class="emphasis">It was about staying.</p>
-
-      <p>It was about believing that the internet could be different.</p>
-
-      <p class="emphasis">We are worldwide users of the world computer.</p>
-
-      <h2 class="pixel">The World Computer</h2>
-
-      <div class="manifesto-quote">
-        <p>"Ethereum is the world computer."</p>
-        <cite>— Vitalik Buterin, Devcon 2024</cite>
-      </div>
-
-      <p>To us, that's not a metaphor.</p>
-
-      <p class="emphasis">It's the premise.</p>
-
-      <p>A world computer that doesn't belong to a single company. A network that doesn't need permission to exist. A place where information, ownership, and value can persist without asking anyone for access.</p>
-
-      <p>That's why we're onchain.</p>
-
-      <p>Being onchain isn't a phase for us.</p>
-
-      <p class="emphasis">It's a philosophy.</p>
-
-      <p>It's catching the next meta before it has a name. Finding the next wave before it has a chart. Building things before there's a market for them.</p>
-
-      <p>We don't wait for the future to arrive. We're already there, refreshing the page.</p>
-
-      <h2 class="pixel">Fully Onchain</h2>
-
-      <p>Fully onchain isn't a feature.</p>
-
-      <p class="emphasis">It's the point.</p>
-
-      <p>Every piece in Onchain Users lives entirely on Ethereum. No IPFS. No external server. No database sitting behind a company that might disappear. No dependency on a platform staying alive.</p>
-
-      <p>The artwork, the data, the identity of each piece — all of it belongs to the chain.</p>
-
-      <p>It's made to last as long as Ethereum lasts.</p>
-
-      <p>That's not a technical flex.</p>
-
-      <p class="emphasis">That's the philosophy.</p>
-
-      <p>If something is truly onchain, it doesn't need to ask permission to survive.</p>
-
-      <h2 class="pixel">CC0</h2>
-
-      <p>That's also why the art is CC0.</p>
-
-      <p>No copyright.<br>No gatekeeping.<br>No asking permission to build on what we've built.</p>
-
-      <p>If the work is going to live onchain beyond any one person, company, or generation, then it shouldn't be locked away by one either.</p>
-
-      <p class="emphasis">Take it. Remix it. Build with it. Share it. Make it yours.</p>
-
-      <p>The chain is public. The art should be too.</p>
-
-      <h2 class="pixel">Onchain Users</h2>
-
-      <p>This isn't a collection for people waiting to see where Web3 goes.</p>
-
-      <p class="emphasis">It's for the people who are already here.</p>
-
-      <p>For the users. For the builders. For the believers. For everyone who decided that the internet could become something more permanent, more open, and more owned by the people who use it.</p>
-
-      <p class="emphasis">We didn't grow up onchain. We moved there. And we're not leaving.</p>
-
-      <p class="emphasis">Welcome to Onchain Users.</p>
-
-      <div class="manifesto-closer">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMyAzMyIgd2lkdGg9Ijk5MCIgaGVpZ2h0PSI5OTAiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHBhdGggZmlsbD0iI2UwZTBlMCIgZD0iTTAgMGgzM3YzM0gweiIvPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0xMiA3aDl2MUgxMnpNMTEgOGgxdjFIMTF6TTIxIDhoMXYxSDIxek0xMCA5aDF2MUgxMHpNMjIgOWgxdjFIMjJ6TTkgMTBoMXY3SDl6TTIzIDEwaDF2N0gyM3pNOCAxNWgxdjFIOHpNMjQgMTVoMXYxSDI0ek03IDE2aDF2M0g3ek0yNSAxNmgxdjNIMjV6TTEwIDE4aDF2NUgxMHpNMTYgMThoMXYxSDE2ek0yMiAxOGgxdjVIMjJ6TTggMTloMnYxSDh6TTIzIDE5aDJ2MUgyM3pNMTEgMjNoMXYxSDExek0yMSAyM2gxdjFIMjF6TTEyIDI0aDF2MUgxMnpNMjAgMjRoMXYxSDIwek0xMyAyNWg3djFIMTN6TTEzIDI2aDF2M0gxM3pNMTkgMjZoMXYzSDE5ek02IDI4aDd2MUg2ek0yMCAyOGg3djFIMjB6TTUgMjloMXYxSDV6TTI3IDI5aDF2MUgyN3pNNCAzMGgxdjNINHpNMjggMzBoMXYzSDI4eiIvPjxwYXRoIGZpbGw9IiNlMGEwNjAiIGQ9Ik0xMiA4aDF2MUgxMnpNMjAgOGgxdjFIMjB6TTExIDloMXYxSDExek0yMSA5aDF2MUgyMXpNMTAgMTBoMXY4SDEwek0yMiAxMGgxdjhIMjJ6TTExIDEyaDF2NUgxMXpNMjEgMTJoMXY1SDIxek0xNSAxNGgzdjJIMTV6TTkgMTdoMXYySDl6TTIzIDE3aDF2MkgyM3pNMTYgMTloMXYxSDE2ek0xNCAyNmg1djJIMTR6TTE0IDI4aDJ2MkgxNHpNMTcgMjhoMnYySDE3ek02IDI5aDh2MUg2ek0xOSAyOWg4djFIMTl6TTUgMzBoM3YzSDV6TTI1IDMwaDN2M0gyNXpNOCAzMWgydjFIOHpNMTYgMzFoMXYySDE2ek0yMyAzMWgydjFIMjN6TTggMzJoMXYxSDh6TTI0IDMyaDF2MUgyNHoiLz48cGF0aCBmaWxsPSIjZmZjMGEwIiBkPSJNMTMgOGg3djZIMTN6TTEyIDloMXYxNUgxMnpNMjAgOWgxdjE1SDIwek0xMSAxMGgxdjJIMTF6TTIxIDEwaDF2MkgyMXpNMTMgMTRoMnYxMUgxM3pNMTggMTRoMnYxMUgxOHpNOCAxNmgxdjNIOHpNMTUgMTZoM3YySDE1ek0yNCAxNmgxdjNIMjR6TTExIDE3aDF2NkgxMXpNMjEgMTdoMXY2SDIxek0xNSAxOGgxdjdIMTV6TTE3IDE4aDF2N0gxN3pNMTYgMjBoMXY1SDE2ek0xNiAyOGgxdjNIMTZ6TTggMzBoOHYxSDh6TTE3IDMwaDh2MUgxN3pNMTAgMzFoNnYySDEwek0xNyAzMWg2djJIMTd6TTkgMzJoMXYxSDl6TTIzIDMyaDF2MUgyM3oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNOCAxOGgxdjFIOHpNMjQgMThoMXYxSDI0ek03IDE5aDF2MUg3ek05IDE5aDF2MUg5ek0yMyAxOWgxdjFIMjN6TTI1IDE5aDF2MUgyNXpNOCAyMGgxdjFIOHpNMjQgMjBoMXYxSDI0eiIvPjxwYXRoIGZpbGw9IiNmZmUwNjAiIGQ9Ik04IDE5aDF2MUg4ek0yNCAxOWgxdjFIMjR6Ii8+PHBhdGggZmlsbD0iIzQwMjAyMCIgZD0iTTEyIDVoMXY2SDEyek0xNCA1aDJ2MkgxNHpNMTcgNWgxdjZIMTd6TTE5IDVoMnYxSDE5ek0xMSA2aDF2MkgxMXpNMTMgNmgxdjJIMTN6TTE2IDZoMXYxSDE2ek0xOCA2aDJ2MUgxOHpNMjEgNmgxdjJIMjF6TTggN2gxdjJIOHpNMTAgN2gxdjJIMTB6TTE1IDdoMXY0SDE1ek0xOSA3aDJ2MUgxOXpNMjIgN2gxdjJIMjJ6TTI0IDdoMXYySDI0ek05IDhoMXYzSDl6TTIwIDhoMXYzSDIwek0yMyA4aDF2M0gyM3pNNyA5aDF2Mkg3ek0xMyA5aDJ2MkgxM3pNMTYgOWgxdjJIMTZ6TTE4IDloMnYzSDE4ek0yNSA5aDF2MkgyNXpNOCAxMGgxdjVIOHpNMTEgMTBoMXYySDExek0yMSAxMGgxdjJIMjF6TTI0IDEwaDF2NUgyNHpNMTAgMTFoMXYySDEwek0xNCAxMWgxdjFIMTR6TTIyIDExaDF2MkgyMnpNNyAxMmgxdjFIN3pNOSAxMmgxdjFIOXpNMjMgMTJoMXYxSDIzek0yNSAxMmgxdjFIMjV6Ii8+PHBhdGggZmlsbD0iIzYwMjAyMCIgZD0iTTE0IDdoMXYySDE0ek0xNiA3aDF2MkgxNnpNMTggN2gxdjJIMTh6TTExIDhoMXYySDExek0xMyA4aDF2MUgxM3pNMTkgOGgxdjFIMTl6TTIxIDhoMXYySDIxek0xMCA5aDF2MkgxMHpNMjIgOWgxdjJIMjJ6TTkgMTFoMXYxSDl6TTIzIDExaDF2MUgyM3oiLz48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNMTAgMjdoNHYxSDEwek0xOSAyN2g0djFIMTl6TTYgMjhoNHYxSDZ6TTEzIDI4aDF2MUgxM3pNMTkgMjhoMXYxSDE5ek0yMyAyOGg0djFIMjN6TTUgMjloMnYxSDV6TTE0IDI5aDF2NEgxNHpNMTggMjloMXY0SDE4ek0yNiAyOWgydjFIMjZ6TTQgMzBoMXYxSDR6TTYgMzBoMXYxSDZ6TTE1IDMwaDN2MUgxNXpNMjYgMzBoMXYxSDI2ek0yOCAzMGgxdjFIMjh6TTMgMzFoMXYySDN6TTcgMzFoMXYySDd6TTI1IDMxaDF2MkgyNXpNMjkgMzFoMXYySDI5eiIvPjxwYXRoIGZpbGw9IiM2MDgwZTAiIGQ9Ik0xMCAyOGgzdjFIMTB6TTIwIDI4aDN2MUgyMHpNNyAyOWgzdjFIN3pNMTIgMjloMnYxSDEyek0xOSAyOWgydjFIMTl6TTIzIDI5aDN2MUgyM3pNMTMgMzBoMXYzSDEzek0xOSAzMGgxdjNIMTl6Ii8+PHBhdGggZmlsbD0iIzQwNDBhMCIgZD0iTTEwIDI5aDJ2NEgxMHpNMjEgMjloMnY0SDIxek03IDMwaDN2MUg3ek0xMiAzMGgxdjNIMTJ6TTIwIDMwaDF2M0gyMHpNMjMgMzBoM3YxSDIzek04IDMxaDJ2Mkg4ek0yMyAzMWgydjJIMjN6Ii8+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTUgMzBoMXYySDV6TTI3IDMwaDF2MkgyN3pNNCAzMWgxdjJINHpNMTUgMzFoM3YySDE1ek0yOCAzMWgxdjJIMjh6Ii8+PHBhdGggZmlsbD0iI2UwZTBlMCIgZD0iTTYgMzFoMXYySDZ6TTI2IDMxaDF2MkgyNnpNNSAzMmgxdjFINXpNMjcgMzJoMXYxSDI3eiIvPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0xMSA1aDExdjFIMTF6TTEwIDZoMXYxSDEwek0yMiA2aDF2MUgyMnpNOSA3aDF2MUg5ek0xMSA3aDExdjFIMTF6TTIzIDdoMXYxSDIzek04IDhoMXYxSDh6TTEwIDhoMXYxSDEwek0yMiA4aDF2MUgyMnpNMjQgOGgxdjFIMjR6TTcgOWgxdjVIN3pNOSA5aDF2MTJIOXpNMjMgOWgxdjEySDIzek0yNSA5aDF2NUgyNXpNMjkgMTBoMnYxSDI5ek0yOSAxMWgxdjNIMjl6TTI4IDEyaDF2MkgyOHpNNiAxM2gxdjhINnpNOCAxM2gxdjFIOHpNMjQgMTNoMXYxSDI0ek0yNiAxM2gxdjhIMjZ6TTEyIDE0aDN2MUgxMnpNMTggMTRoM3YxSDE4ek0xMSAxNWgxdjFIMTF6TTE1IDE1aDF2MUgxNXpNMTcgMTVoMXYxSDE3ek0yMSAxNWgxdjFIMjF6TTI5IDE1aDJ2MUgyOXpNMjkgMTZoMXYzSDI5ek0yOCAxN2gxdjJIMjh6TTcgMjBoMnYxSDd6TTEzIDIwaDd2MUgxM3pNMjQgMjBoMnYxSDI0ek0xMyAyMWgxdjJIMTN6TTE5IDIxaDF2MkgxOXpNMTQgMjNoNXYxSDE0eiIvPjxwYXRoIGZpbGw9IiMyMDIwMjAiIGQ9Ik0xMSA2aDExdjFIMTF6TTEwIDdoMXYxSDEwek0yMiA3aDF2MUgyMnpNOSA4aDF2MUg5ek0yMyA4aDF2MUgyM3pNOCA5aDF2NEg4ek0yNCA5aDF2NEgyNHpNNyAxNWgydjFIN3pNMjQgMTVoMnYxSDI0ek03IDE4aDJ2Mkg3ek0yNCAxOGgydjJIMjR6Ii8+PHBhdGggZmlsbD0iIzQwNDA0MCIgZD0iTTcgMTRoMnYxSDd6TTI0IDE0aDJ2MUgyNHpNNyAxNmgydjJIN3pNMjQgMTZoMnYySDI0eiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0xNCAyMWg1djFIMTR6Ii8+PHBhdGggZmlsbD0iIzQwMjA0MCIgZD0iTTE0IDIyaDV2MUgxNHoiLz48L3N2Zz4=" alt="User #17, Vibing: one of the Onchain Users">
-        <div class="caption">Not a phase. A lifestyle.</div>
-      </div>
-    </div>
-  </section>
 
   <section class="view" id="view-art">
     <article class="art-page">
-      <div class="eyebrow">05 · The Art</div>
+      <div class="eyebrow">02 · The Art</div>
       <h1 class="pixel">999<br>Users.</h1>
 
       <p class="emphasis">Every crypto user knows the faces.</p>
-      <p>The green-candle grin. The 3 a.m. stare at a chart that won't stop bleeding. The quiet panic of a seed phrase you can't find. The relief of a whitelist spot. Onchain Users started there: with the people, not the tokens.</p>
-      <p>The collection is a portrait of the users of the world computer: builders, traders, degens, collectors, researchers and believers. Each of the 999 Users is hand-drawn pixel art on a 33×33 canvas, and every one of them lives entirely on Ethereum.</p>
-
-      <h2 class="pixel">Faces &amp; Emotions</h2>
-      <p>At its heart, Onchain Users is a collection of expressions. There are <b>51 faces</b>, and each is a mood every crypto user has worn at some point: the Big Smile of a good mint, Heart Eyes for a new drop, Sweating through a volatile night, Coping after the dump, Dazed when it all goes sideways, and Laser Eyes when the conviction never left.</p>
-      <div class="chips">
-        <span>Big Smile</span><span>Heart Eyes</span><span>LOL</span><span>Frens</span><span>Vibing</span><span>Excited</span><span>Sweating</span><span>Coping</span><span>Dazed</span><span>Yikes</span><span>Jaw Drop</span><span>Furious</span><span>Lost Keys</span><span>Wen Airdrop</span><span>Whitelisted</span><span>Laser Eyes</span><span>Rugger</span><span>Exploiter</span><span>Asleep</span><span>Recording</span><span>Undead</span>
-      </div>
-      <p>A face says more than a trait list ever could. Put the same User in a different mood and it becomes a different person, which is why no two of the 999 Users feel the same.</p>
+      <p>The green-candle grin, the 3 a.m. chart stare, the panic of a lost seed phrase. Each of the 999 Users is hand-drawn pixel art on a 33×33 canvas, and every one lives entirely on Ethereum.</p>
 
       <h2 class="pixel">The Types</h2>
-      <p>Underneath the expressions, every User is one of ten Types. Most are Human, and the rest get rarer from there. Eight Types are animated by their own nature: a Glitch glitches, a Bot scans, a Zombie shambles, a Skull rattles, a Glitch Ghost flickers, an Android pulses, an Ape bobs its head and an Alien glows.</p>
+      <p>Every User is one of ten Types. Most are Human, and the rest get rarer from there. Eight Types move: 340 Users are animated, in pure CSS inside the onchain image.</p>
       <div class="type-list">
           <div class="type-row">
             <img data-token="5" alt="Human example (Sepolia test token #5)">
@@ -1791,7 +1667,7 @@
       <p class="art-caption">Examples are live test tokens from the final contract on Sepolia; the Android and Glitch Ghost examples are rendered from the final art, exactly as the contract will return them. On mainnet, every User is revealed at once after the mint, shuffled by Chainlink VRF.</p>
 
       <h2 class="pixel">The Traits</h2>
-      <p>Every User is built from layers stacked on top of each other, from the background up to the accessory in their hand. Across the collection there are <b>242 drawn traits</b>, plus a Gender trait and an Attribute Count in the metadata.</p>
+      <p><b>242 drawn traits</b> across nine layers, painted with just 64 colors. The <b>53 Faces</b> are the heart of it: every mood a crypto user has worn.</p>
       <table class="layer-table">
         <thead><tr><th>Layer</th><th>Traits</th><th>Notes</th></tr></thead>
         <tbody>
@@ -1806,211 +1682,74 @@
           <tr><td>Ears</td><td>2</td><td>Earrings and Earbuds</td></tr>
         </tbody>
       </table>
-      <p>The rarest Users aren't just rare by chance. The collection was curated by hand: the Aliens, Apes and Skulls were placed one by one, the special backgrounds were balanced so each one appears on about 22 Users, and signature looks were given to each Type so they read as a family.</p>
-
-      <h2 class="pixel">Culture in the Details</h2>
-      <p>Look closely at the trait names and you'll find the whole culture: the wins, the losses, the jokes and the rituals.</p>
-      <div class="chips-label">Backgrounds</div>
-      <div class="chips"><span>Rekt Red</span><span>Gains Green</span><span>Vitalik Violet</span><span>Airdrop Pink</span><span>Ether Blue</span><span>To the Moon</span><span>Touching Grass</span><span>Blue Screen</span><span>No Signal Screen</span><span>Digital Code</span><span>Bitcoin Wallpaper</span><span>Users Wallpaper</span><span>Beach</span></div>
-      <div class="chips-label">Heads &amp; bodies</div>
-      <div class="chips"><span>Ether Hat</span><span>ZK Hat</span><span>Gas Cap</span><span>Tx Cap</span><span>Let Him Cook</span><span>Yield Farmer</span><span>BUIDLer Vest</span><span>Validator</span><span>Vitalik Tee</span></div>
-      <div class="chips-label">In their hands</div>
-      <div class="chips"><span>Diamond Hands</span><span>Seed Phrase Note</span><span>Hardware Wallet</span><span>Dropping Alpha</span><span>Phone - Green Candle</span><span>Miner Tool</span><span>Snapshot Tool</span><span>Popcorn</span><span>GM Cup</span></div>
-
-      <h2 class="pixel">The Palette</h2>
-      <p>The entire collection is painted with just <b>64 colors</b>. Every skin tone, every hoodie, every laser and every sunset comes from this one palette, the same bytes the contract uses to draw each User.</p>
-      <div class="palette-grid">
-          <div class="swatch" style="background:#000000;color:#f4f4f6"><span>#000000</span></div>
-          <div class="swatch" style="background:#202020;color:#f4f4f6"><span>#202020</span></div>
-          <div class="swatch" style="background:#404040;color:#f4f4f6"><span>#404040</span></div>
-          <div class="swatch" style="background:#606060;color:#f4f4f6"><span>#606060</span></div>
-          <div class="swatch" style="background:#808080;color:#0b0b10"><span>#808080</span></div>
-          <div class="swatch" style="background:#c0c0c0;color:#0b0b10"><span>#C0C0C0</span></div>
-          <div class="swatch" style="background:#e0e0e0;color:#0b0b10"><span>#E0E0E0</span></div>
-          <div class="swatch" style="background:#ffffff;color:#0b0b10"><span>#FFFFFF</span></div>
-          <div class="swatch" style="background:#402020;color:#f4f4f6"><span>#402020</span></div>
-          <div class="swatch" style="background:#602020;color:#f4f4f6"><span>#602020</span></div>
-          <div class="swatch" style="background:#802020;color:#f4f4f6"><span>#802020</span></div>
-          <div class="swatch" style="background:#804040;color:#f4f4f6"><span>#804040</span></div>
-          <div class="swatch" style="background:#c02040;color:#f4f4f6"><span>#C02040</span></div>
-          <div class="swatch" style="background:#c04020;color:#f4f4f6"><span>#C04020</span></div>
-          <div class="swatch" style="background:#c06040;color:#f4f4f6"><span>#C06040</span></div>
-          <div class="swatch" style="background:#c06060;color:#f4f4f6"><span>#C06060</span></div>
-          <div class="swatch" style="background:#e04040;color:#f4f4f6"><span>#E04040</span></div>
-          <div class="swatch" style="background:#c08080;color:#0b0b10"><span>#C08080</span></div>
-          <div class="swatch" style="background:#ff6060;color:#0b0b10"><span>#FF6060</span></div>
-          <div class="swatch" style="background:#ffe0e0;color:#0b0b10"><span>#FFE0E0</span></div>
-          <div class="swatch" style="background:#ff6000;color:#f4f4f6"><span>#FF6000</span></div>
-          <div class="swatch" style="background:#e08020;color:#0b0b10"><span>#E08020</span></div>
-          <div class="swatch" style="background:#ffa020;color:#0b0b10"><span>#FFA020</span></div>
-          <div class="swatch" style="background:#ffc020;color:#0b0b10"><span>#FFC020</span></div>
-          <div class="swatch" style="background:#e08040;color:#0b0b10"><span>#E08040</span></div>
-          <div class="swatch" style="background:#ffc040;color:#0b0b10"><span>#FFC040</span></div>
-          <div class="swatch" style="background:#e0a060;color:#0b0b10"><span>#E0A060</span></div>
-          <div class="swatch" style="background:#ffc0a0;color:#0b0b10"><span>#FFC0A0</span></div>
-          <div class="swatch" style="background:#ffe0c0;color:#0b0b10"><span>#FFE0C0</span></div>
-          <div class="swatch" style="background:#ffe060;color:#0b0b10"><span>#FFE060</span></div>
-          <div class="swatch" style="background:#e0ff80;color:#0b0b10"><span>#E0FF80</span></div>
-          <div class="swatch" style="background:#a0e060;color:#0b0b10"><span>#A0E060</span></div>
-          <div class="swatch" style="background:#40a040;color:#0b0b10"><span>#40A040</span></div>
-          <div class="swatch" style="background:#60c040;color:#0b0b10"><span>#60C040</span></div>
-          <div class="swatch" style="background:#60a080;color:#0b0b10"><span>#60A080</span></div>
-          <div class="swatch" style="background:#206060;color:#f4f4f6"><span>#206060</span></div>
-          <div class="swatch" style="background:#00c0ff;color:#0b0b10"><span>#00C0FF</span></div>
-          <div class="swatch" style="background:#00ffff;color:#0b0b10"><span>#00FFFF</span></div>
-          <div class="swatch" style="background:#a0ffff;color:#0b0b10"><span>#A0FFFF</span></div>
-          <div class="swatch" style="background:#004060;color:#f4f4f6"><span>#004060</span></div>
-          <div class="swatch" style="background:#0060a0;color:#f4f4f6"><span>#0060A0</span></div>
-          <div class="swatch" style="background:#00a0e0;color:#0b0b10"><span>#00A0E0</span></div>
-          <div class="swatch" style="background:#6080a0;color:#f4f4f6"><span>#6080A0</span></div>
-          <div class="swatch" style="background:#202040;color:#f4f4f6"><span>#202040</span></div>
-          <div class="swatch" style="background:#0000a0;color:#f4f4f6"><span>#0000A0</span></div>
-          <div class="swatch" style="background:#404060;color:#f4f4f6"><span>#404060</span></div>
-          <div class="swatch" style="background:#4040a0;color:#f4f4f6"><span>#4040A0</span></div>
-          <div class="swatch" style="background:#6080e0;color:#0b0b10"><span>#6080E0</span></div>
-          <div class="swatch" style="background:#a0a0c0;color:#0b0b10"><span>#A0A0C0</span></div>
-          <div class="swatch" style="background:#c0c0e0;color:#0b0b10"><span>#C0C0E0</span></div>
-          <div class="swatch" style="background:#4000e0;color:#f4f4f6"><span>#4000E0</span></div>
-          <div class="swatch" style="background:#6040a0;color:#f4f4f6"><span>#6040A0</span></div>
-          <div class="swatch" style="background:#8000ff;color:#f4f4f6"><span>#8000FF</span></div>
-          <div class="swatch" style="background:#a060e0;color:#f4f4f6"><span>#A060E0</span></div>
-          <div class="swatch" style="background:#402040;color:#f4f4f6"><span>#402040</span></div>
-          <div class="swatch" style="background:#602060;color:#f4f4f6"><span>#602060</span></div>
-          <div class="swatch" style="background:#c060c0;color:#f4f4f6"><span>#C060C0</span></div>
-          <div class="swatch" style="background:#e040ff;color:#f4f4f6"><span>#E040FF</span></div>
-          <div class="swatch" style="background:#ff80ff;color:#0b0b10"><span>#FF80FF</span></div>
-          <div class="swatch" style="background:#804060;color:#f4f4f6"><span>#804060</span></div>
-          <div class="swatch" style="background:#a04080;color:#f4f4f6"><span>#A04080</span></div>
-          <div class="swatch" style="background:#ff0040;color:#f4f4f6"><span>#FF0040</span></div>
-          <div class="swatch" style="background:#c06080;color:#f4f4f6"><span>#C06080</span></div>
-          <div class="swatch" style="background:#0cf1ff;color:#0b0b10"><span>#0CF1FF</span></div>
-      </div>
-      <p class="art-caption">All 64 colors in the collection, with their hex codes. When new art is added, its colors are matched to the closest color already in the palette, so the palette stays small.</p>
-
-      <h2 class="pixel">Some of Them Move</h2>
-      <p><b>340 of the 999 Users are animated</b>, and every animation is pure CSS stored inside the SVG the contract returns. No video, no GIF, no server. Glitches tear and recover while their background holds still, Bots run a scan over their metal, Zombies shamble, Skulls rattle, Glitch Ghosts fade and tear sideways, Androids pulse their circuits, Apes bob their heads and Aliens glow. Five of the backgrounds move too: Digital Code rains, Mist drifts, Clouds pass, No Signal Screen flickers and Blue Screen blinks its cursor.</p>
 
       <h2 class="pixel">One of Ones</h2>
-      <p>Hidden among the 999 are a handful of <b>hand-made 1 of 1s</b>: characters that exist only once, drawn by <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> and by guest artists who are creating pieces for the collection right now. Each one takes the place of a regular User, so the supply stays at 999, and each is stored onchain exactly like every other User.</p>
-      <p>A 1 of 1 has only two traits: its Type, <b>1 of 1</b>, and its own <b>Name</b>. Which ones there are, and who they are, stays a surprise until the reveal.</p>
+      <p>Hidden among the 999 are a handful of <b>hand-made 1 of 1s</b> by <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> and guest artists. Each one exists only once, and stays a surprise until the reveal.</p>
 
-      <h2 class="pixel">The Art Keeps Getting Better</h2>
-      <p>The collection isn't finished the moment it's deployed. The art lives in its own renderer contract, separate from the tokens, and until the artist freezes it, an improved renderer can take its place. Since the first test run, the art has already grown:</p>
-      <ul class="art-updates">
-        <li><b>Redrawn Faces:</b> Excited, Silly, Winking, Frens, Smoking, Nerd, Heart Eyes and VR, all drawn again by hand.</li>
-        <li><b>A new Clown head</b>, redrawn from scratch.</li>
-        <li><b>Brighter Diamond Hands:</b> lighter crystal with a sparkle on top.</li>
-        <li><b>New background, Bitcoin Wallpaper:</b> orange Bitcoin pattern, on 22 Users.</li>
-        <li><b>New background, Beach:</b> sun, sea, sand and a palm tree, on 22 Users.</li>
-        <li><b>Redrawn Orange Hair and Pink Hair:</b> two tones each, with a sharper outline.</li>
-        <li><b>Redrawn Red Headband:</b> a patterned two-tone red band.</li>
-        <li><b>Redrawn Curly - Brown:</b> fuller, taller curls in the same two browns.</li>
-        <li><b>Tighter palette:</b> colors from the new and redrawn art were matched to the closest original color, bringing the collection from 105 colors down to 64.</li>
-        <li><b>A new Face, Liquidated</b>: X-ed out eyes and a jaw hanging open, on 12 Users.</li>
-        <li><b>A new Ears trait, Earbuds</b>: white earbuds with a floating music note, on 30 Users.</li>
-        <li><b>A new Face, Beaten Up</b>: a black eye, a swollen eye and a split lip, on 12 Users.</li>
-        <li><b>A new Accessory, GM Cup</b>: a steaming morning mug, held by 12 Users.</li>
-        <li><b>A new hair, Shaggy - Black</b>: tousled black hair with swept spikes, on 12 male Users.</li>
-        <li><b>A new hair, Wild - Purple</b>: a two-tone purple mane, on 12 male Users.</li>
-        <li><b>New background, Users Wallpaper:</b> a purple letter pattern on blue, on 22 Users.</li>
-        <li><b>A new Accessory, Bunny Ears</b>: worn by 10 female Users.</li>
-        <li><b>A new hair, Wild - Red</b>: a two-tone red mane, on 12 male Users.</li>
-        <li><b>A new Face, Jaw Drop</b>: the open-mouthed gasp, on 20 Users.</li>
-        <li><b>A new Face, Undead</b>, worn by 30 Zombies and Skinless.</li>
-        <li><b>Two new Types:</b> Android and Glitch Ghost, each with its own animation.</li>
-        <li><b>Apes started moving:</b> every Ape now bobs its head.</li>
-        <li><b>Pixel-perfect fixes</b> on Faces and hats, down to single stray pixels.</li>
-      </ul>
-      <p>When an upgrade ships, every token updates in place: the contract tells marketplaces to refresh, and your User simply looks better. Nothing to claim, nothing to migrate.</p>
-      <p class="emphasis">Then it's frozen for good. When the art is final, <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> freezes the renderer onchain. That switch only goes one way: after it, nobody, not even the artist, can ever change a pixel again.</p>
-
-      <h2 class="pixel">By the Numbers</h2>
-      <div class="art-stats">
-        <div><b>999</b><span>Users</span></div>
-        <div><b>33×33</b><span>Pixel canvas</span></div>
-        <div><b>64</b><span>Colors</span></div>
-        <div><b>232</b><span>Drawn traits</span></div>
-        <div><b>51</b><span>Faces</span></div>
-        <div><b>10</b><span>Types</span></div>
-        <div><b>340</b><span>Animated</span></div>
-        <div><b>100%</b><span>Onchain</span></div>
-        <div><b>CC0</b><span>License</span></div>
-      </div>
-
-      <h2 class="pixel">Built to Last</h2>
-      <p>There are no image files behind Onchain Users. The pixels, the traits and the animations are stored as bytes inside the smart contract, and every image is drawn from those bytes as an SVG whenever someone asks for it. No IPFS, no server, no company that has to stay in business.</p>
-      <p>Nobody knows in advance which face they'll get. Every mint starts as the same animated countdown, and when the mint ends, all Users are revealed at once, shuffled by a random number from <b>Chainlink VRF</b> that nobody can predict or choose, not even the artist. And the whole collection is released under CC0: holders and non-holders alike are free to build with it, forever.</p>
-      <p class="emphasis">999 Users. Every one of them is someone you've met onchain. Maybe one of them is you.</p>
+      <h2 class="pixel">Better, Then Frozen</h2>
+      <p>The art can still be improved after the mint, and every token updates in place. When it's final, <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> freezes it onchain, and nobody can ever change a pixel again.</p>
     </article>
   </section>
 
   <section class="view" id="view-faq">
     <div class="faq-page">
-      <div class="eyebrow">06 · FAQ</div>
+      <div class="eyebrow">04 · FAQ</div>
       <h1 class="pixel">Questions,<br>answered.</h1>
       <details class="faq-item">
         <summary>What is Onchain Users?</summary>
-        <div class="faq-a"><p>Onchain Users is a collection of 999 hand-drawn pixel art characters, the users of the world computer: builders, traders, degens, collectors and believers, each with a face and a mood every crypto user knows. Every User lives entirely on Ethereum.</p></div>
+        <div class="faq-a"><p>999 hand-drawn pixel art Users, the people of the world computer, each with a mood every crypto user knows. Every User lives entirely on Ethereum.</p></div>
       </details>
       <details class="faq-item">
         <summary>Who made it?</summary>
-        <div class="faq-a"><p>Onchain Users is created by the artist <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> on X. Pixel art is a hobby, and the collection was drawn in his free time, one pixel at a time on a 33×33 canvas.</p></div>
+        <div class="faq-a"><p>The artist <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a> on X, one pixel at a time on a 33×33 canvas.</p></div>
       </details>
       <details class="faq-item">
         <summary>What does “fully onchain” mean?</summary>
-        <div class="faq-a"><p>Most NFTs only store a link onchain. The actual image lives somewhere else, like IPFS or a company's server. Onchain Users is different: the pixels, the traits and the animations are stored as bytes inside the smart contract itself.</p><p>When anyone asks for a User, the contract draws its image as an SVG directly from those bytes. There is no image file, no IPFS and no server behind it.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>Why does fully onchain art matter?</summary>
-        <div class="faq-a"><p>Because it can't disappear. Links break, servers shut down and pinning services stop paying. Art stored in the contract lasts as long as Ethereum does.</p><p>It's also verifiable and open: anyone can read the art straight from the chain, check exactly what they own, and build on it, without asking anyone for permission or access.</p></div>
+        <div class="faq-a"><p>The pixels, traits and animations are stored inside the smart contract, which draws each image as an SVG. No IPFS, no server, so it lasts as long as Ethereum does.</p></div>
       </details>
       <details class="faq-item">
         <summary>Is there a roadmap?</summary>
-        <div class="faq-a"><p>No, and that's intentional. Onchain Users is a CC0 project: the art is the product, and it belongs to everyone. There are no promises of utility or future deliverables. What happens next is up to the community and anyone who wants to build with the Users.</p></div>
+        <div class="faq-a"><p>No, on purpose. The art is the product, and it's CC0. What happens next is up to everyone who builds with it.</p></div>
       </details>
       <details class="faq-item">
-        <summary>What is a CC0 license?</summary>
-        <div class="faq-a"><p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> is a public domain dedication. It means no copyright is reserved: anyone, holder or not, can copy, remix, print, sell or build with the art, for any purpose, without asking or giving credit (credit is always appreciated).</p><p>Every token's metadata also states its license onchain: <code>CC0 1.0</code>.</p></div>
+        <summary>What is CC0?</summary>
+        <div class="faq-a"><p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> means no copyright is reserved: anyone can copy, remix, sell or build with the art, without asking.</p></div>
       </details>
       <details class="faq-item">
-        <summary>How many Users are there, and what does a mint cost?</summary>
-        <div class="faq-a"><p>There are 999 Users in total. The mint price is 0.00169 ETH, on Ethereum.</p></div>
+        <summary>How many Users, and what does a mint cost?</summary>
+        <div class="faq-a"><p>999 Users, at 0.00169 ETH each, on Ethereum.</p></div>
       </details>
       <details class="faq-item">
         <summary>Which User will I get?</summary>
-        <div class="faq-a"><p>Nobody knows, not even the artist. Every mint starts as the same animated countdown. When the mint ends, all the Users are revealed at once, shuffled by a random number from Chainlink VRF that can't be predicted or chosen by anyone. Each User exists exactly once.</p></div>
+        <div class="faq-a"><p>Nobody knows, not even the artist. All Users are revealed at once after the mint, shuffled by Chainlink VRF.</p></div>
       </details>
       <details class="faq-item">
         <summary>When is the mint?</summary>
-        <div class="faq-a"><p>The mint date will be announced on X by the official accounts <a href="https://x.com/onchainUsers" target="_blank" rel="noopener">@onchainUsers</a> and <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a>. Follow both to catch it.</p><p>Only trust links posted by these two accounts or this website. If a link or message elsewhere asks you to connect your wallet or mint early, it isn't us.</p></div>
+        <div class="faq-a"><p>It will be announced on X by <a href="https://x.com/onchainUsers" target="_blank" rel="noopener">@onchainUsers</a> and <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a>. Only trust links from those two accounts or this website.</p></div>
       </details>
       <details class="faq-item">
         <summary>How do I get on the whitelist?</summary>
-        <div class="faq-a"><p>Head to the <a href="#" onclick="switchView('whitelist');return false;">Whitelist</a> page: complete the tasks, play the game to unlock submission, and submit your wallet. Approved wallets are revealed before the mint.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>Why do some Users move?</summary>
-        <div class="faq-a"><p>340 of the 999 Users are animated, and the animation is part of the onchain image itself. Glitches tear and recover, Bots run a scan, Zombies shamble, Skulls rattle, Glitch Ghosts flicker, Androids pulse, Apes bob their heads, Aliens glow, and five of the backgrounds move.</p></div>
+        <div class="faq-a"><p>Go to the <a href="#" onclick="switchView('whitelist');return false;">Whitelist</a> page, play the game to unlock it, and submit your wallet. Approved wallets are revealed during mint week.</p></div>
       </details>
       <details class="faq-item">
         <summary>Are there 1 of 1s?</summary>
-        <div class="faq-a"><p>Yes. A handful of hand-made 1 of 1s by @EdOnChain and guest artists are hidden among the 999 Users, and more artists are creating pieces right now. Each 1 of 1 shows just two traits, its Type (1 of 1) and its Name. Which ones exist stays a surprise until the reveal.</p></div>
+        <div class="faq-a"><p>Yes, hand-made by @EdOnChain and guest artists, hidden among the 999 until the reveal.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can the art change after the mint?</summary>
-        <div class="faq-a"><p>It can get better, and then it gets locked. The art lives in a separate renderer contract, so the artist can still ship improvements, like redrawn Faces or new animations, and every token updates in place. Once the art is final, @EdOnChain freezes the renderer onchain. That can't be undone: from then on, nobody can change a single pixel.</p></div>
+        <div class="faq-a"><p>It can get better until @EdOnChain freezes it onchain. After that, nobody can change a pixel.</p></div>
       </details>
     </div>
   </section>
 
   <section class="view" id="view-whitelist">
     <div class="whitelist-page">
-      <div class="eyebrow">04 · Whitelist</div>
+      <div class="eyebrow">03 · Whitelist</div>
       <h1 class="pixel">Submit Your<br>Wallet</h1>
       <div style="background:var(--panel); border:1px solid var(--accent); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:12px; color:var(--muted); line-height:1.6;">
         <strong style="color:var(--text);">⚠ Real Ethereum Mainnet.</strong> Submitting your wallet is a real transaction and costs a small amount of gas. Your submission is public onchain.
       </div>
-      <p class="lead">Connect your wallet, complete the tasks below, and submit for consideration — fully onchain, no forms, no spreadsheets. This puts you in the pool. Every submitted wallet gets scored using A4F, and wallets that score well will be added to the actual mint whitelist. Approved wallets will be revealed during mint week.</p>
+      <p class="lead">Play the game, complete the tasks and submit your wallet onchain. Submitted wallets are scored, and the best ones join the mint whitelist. Approved wallets are revealed during mint week.</p>
 
       <div class="wl-progress">
         <div class="bar-track"><div class="bar-fill" id="wlBarFill"></div></div>
@@ -2141,7 +1880,7 @@
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.getElementById("view-" + name).classList.add("active");
     document.querySelectorAll(".navlist button").forEach(b => b.classList.remove("active"));
-    document.querySelector(`.navlist button[data-view="${name}"]`).classList.add("active");
+    document.querySelector(`.navlist button[data-view="${name}"]`)?.classList.add("active");
     if (name === "art") loadArtTypeExamples();
     if (name === "gallery" && GALLERY_ENABLED && !galleryLoadStarted) {
       galleryLoadStarted = true;
