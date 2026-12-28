@@ -53,6 +53,9 @@
     --panel2:#1C1C22;
     --border:#2A2A33;
     --accent:#8A7FA3;
+    --btn:#73688C;            /* white text on it: 5.1:1 */
+    --btn-hover:#665B7F;
+    --accent-on-dim:#B8AECB;  /* accent text on --accent-dim */
     --accent-dim:#3E3949;
     --accent-hover:#A79FBA;
     --glow:rgba(138,127,163,0.18);
@@ -67,14 +70,17 @@
     --panel:#F5F6F7;
     --panel2:#FFFFFF;
     --border:#DADCE0;
-    --accent:#627EEA;
+    --accent:#3F5ACB;
+    --btn:#3F5ACB;
+    --btn-hover:#3349AE;
+    --accent-on-dim:#3F5ACB;
     --accent-dim:#E4E8FB;
-    --accent-hover:#4C63C4;
+    --accent-hover:#3349AE;
     --glow:rgba(98,126,234,0.16);
     --text:#3C3C3D;
     --muted:#6B6B6C;
-    --good:#1F9D64;
-    --bad:#D6362B;
+    --good:#177A4D;
+    --bad:#C42E24;
     --grid:rgba(98,126,234,0.08);
   }
   *{box-sizing:border-box;}
@@ -92,6 +98,7 @@
   }
   a{ color:var(--accent); text-decoration:none; }
   a:hover{ text-decoration:underline; }
+  main p a{ text-decoration:underline; text-underline-offset:3px; }  /* links in text don't rely on colour alone */
   ::selection{ background:var(--accent-dim); }
   .pixel{ font-family:var(--font-head); letter-spacing:-0.02em; font-weight:700; }
   img{ image-rendering:pixelated; }
@@ -135,7 +142,9 @@
   }
   .navlist button:hover{ color:var(--text); background:var(--panel2); }
   .navlist button.active{ color:var(--text); background:var(--accent-dim); }
+  .navlist button:focus-visible{ outline:2px solid var(--accent-hover); outline-offset:-2px; color:var(--text); }
   .navlist .navnum{ color:var(--accent); margin-right:8px; }
+  .navlist button.active .navnum{ color:var(--accent-on-dim); }
 
   .sitenav-footer{
     margin-top:auto;
@@ -152,7 +161,7 @@
   .connect-btn{
     font-family:var(--font-ui);
     font-size:11px;
-    background:var(--accent);
+    background:var(--btn);
     color:#FFFFFF;
     border:none;
     padding:10px 14px;
@@ -161,7 +170,7 @@
     cursor:pointer;
     width:100%;
   }
-  .connect-btn:hover{ background:var(--accent-hover); }
+  .connect-btn:hover{ background:var(--btn-hover); }
 
   .social-row{
     display:flex;
@@ -341,7 +350,7 @@
     border:none;
     display:inline-block;
   }
-  .btn-primary{ background:var(--accent); color:#FFFFFF; }
+  .btn-primary{ background:var(--btn); color:#FFFFFF; }
   .btn-primary:disabled{
     background:var(--panel2);
     color:var(--muted);
@@ -349,7 +358,7 @@
     cursor:not-allowed;
     opacity:0.7;
   }
-  .btn-primary:hover{ background:var(--accent-hover); }
+  .btn-primary:hover{ background:var(--btn-hover); }
   .btn-secondary{ background:transparent; border:1px solid var(--border); color:var(--text); }
   .btn-secondary:hover{ border-color:var(--accent); color:var(--accent); }
 
@@ -534,6 +543,7 @@
   .wake-section .built-grid{ grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
   .wake-thread{ display:flex; flex-direction:column; gap:8px; margin-top:18px; max-width:620px; }
   .wake-post{ display:grid; grid-template-columns:44px 1fr; gap:12px; background:var(--panel2); border:1px solid var(--border); padding:10px 12px; }
+  .wake-post.ask{ grid-template-columns:1fr; }
   .wake-post.reply{ margin-left:28px; border-left:3px solid var(--accent); }
   .wake-post img{ width:44px; height:44px; display:block; image-rendering:pixelated; border:1px solid var(--border); }
   .wake-who{ font-family:var(--font-ui); font-size:10.5px; color:var(--muted); }
@@ -722,6 +732,7 @@
   .wl-task a{
     font-family:var(--font-ui);
     font-size:12px;
+    padding:6px 0;
     white-space:nowrap;
   }
 
@@ -761,7 +772,7 @@
     max-width:420px;
     margin-bottom:24px;
   }
-  .wl-game-head h3{ margin:0 0 6px; font-size:15px; color:var(--text); }
+  .wl-game-head h2{ margin:0 0 6px; font-size:15px; color:var(--text); }
   .wl-game-head p{ margin:0 0 16px; font-size:12px; color:var(--muted); line-height:1.6; }
   .wl-game-stage{
     position:relative;
@@ -798,7 +809,7 @@
   .wl-game-overlay .over-msg{
     font-family:var(--font-ui);
     font-size:13px;
-    color:var(--text);
+    color:#ECEFF0;   /* the overlay is dark in both themes */
   }
   .wl-player{
     position:absolute;
@@ -839,10 +850,10 @@
     align-items:center;
     gap:14px;
   }
-  .wl-char-select .csel-title{
+  .wl-game-overlay .csel-title{
     font-family:var(--font-ui);
     font-size:13px;
-    color:var(--text);
+    color:#ECEFF0;
   }
   .wl-char-grid{
     display:grid;
@@ -892,6 +903,21 @@
     color:var(--muted);
   }
   .wl-game-status.unlocked{ color:var(--good); }
+  .wl-game-stage:focus-visible{ outline:2px solid var(--accent-hover); outline-offset:2px; }
+  .wl-char-option:focus-visible{ outline:3px solid #ECEFF0; outline-offset:2px; }
+
+  /* The other way to unlock: three questions, no timer */
+  .wl-quiz{ margin-top:14px; border-top:1px solid var(--border); padding-top:14px; font-size:13px; color:var(--text); }
+  .wl-quiz summary{ cursor:pointer; line-height:1.6; padding:4px 0; }
+  .wl-quiz summary:focus-visible{ outline:2px solid var(--accent-hover); outline-offset:2px; }
+  .wl-quiz p{ color:var(--muted); font-size:12px; line-height:1.6; margin:8px 0 14px; }
+  .wl-quiz fieldset{ border:1px solid var(--border); margin:0 0 12px; padding:10px 14px; min-width:0; }
+  .wl-quiz legend{ font-weight:600; padding:0 6px; }
+  .wl-quiz label{ display:flex; align-items:center; gap:10px; padding:7px 0; cursor:pointer; }
+  .wl-quiz input{ width:18px; height:18px; margin:0; flex-shrink:0; accent-color:var(--btn); }
+  .wl-quiz-msg{ font-family:var(--font-ui); font-size:12px; line-height:1.6; margin-top:14px; }
+  .wl-quiz-msg.ok{ color:var(--good); }
+  .wl-quiz-msg.err{ color:var(--bad); }
 
   .gallery-page{ padding:56px 48px 100px; }
   .gallery-head{
@@ -1290,22 +1316,43 @@
     .navlist button{ white-space:nowrap; padding:8px 10px; flex:none; }
     .sitenav{ overflow-x:hidden; }
   }
+  /* Pause / play everything that moves. Always visible: in the rail on desktop,
+     at the end of the top bar on phones and tablets. */
+  .motion-toggle{
+    display:flex; align-items:center; gap:12px; flex:none; width:100%; height:40px; margin-top:16px; padding:0 14px;
+    background:var(--panel2); border:1px solid var(--border); color:var(--text);
+    font-family:var(--font-ui); font-size:11px; white-space:nowrap; overflow:hidden; cursor:pointer;
+  }
+  .motion-toggle:hover{ border-color:var(--accent); }
+  .motion-toggle:focus-visible{ outline:2px solid var(--accent-hover); outline-offset:-2px; }
+  @media (min-width:901px){ .sitenav:not(:hover):not(:has(:focus-visible)) .motion-toggle span{ visibility:hidden; } }
+  .motion-toggle svg{ width:14px; height:14px; flex:none; fill:currentColor; }
+  @media (max-width:900px){
+    .motion-toggle{ width:40px; padding:0; justify-content:center; margin:0 0 0 8px; }
+    .motion-toggle span{ display:none; }
+  }
+  html.motion-off *, html.motion-off *::before, html.motion-off *::after{ animation:none !important; }
+  html.motion-off #walkers, html.motion-off #walkers *, html.motion-off #gasWeather{ visibility:hidden; }
+  h1[tabindex="-1"]:focus{ outline:none; }
   /* long ENS names wrap instead of overflowing */
   #walletName, #wlWalletDisplay{ overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
 
-<nav class="sitenav">
+<nav class="sitenav" aria-label="Main menu">
   <img class="logo-mark" src="onchainusers-avatar.gif" alt="" width="40" height="40">
   <div class="logo pixel">ONCHAIN<br><span>USERS</span></div>
   <div class="navlist">
     <!-- Profile and Gallery come back at mint. -->
-    <button class="active" data-view="overview"><span class="navnum">01</span>Overview</button>
+    <button class="active" aria-current="page" data-view="overview"><span class="navnum">01</span>Overview</button>
     <button data-view="art"><span class="navnum">02</span>The Art</button>
     <button data-view="whitelist"><span class="navnum">03</span>Whitelist</button>
     <button data-view="faq"><span class="navnum">04</span>FAQ</button>
   </div>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-label="Pause motion" title="Pause motion">
+    <svg viewBox="0 0 14 14" aria-hidden="true"><path id="motionIcon" d="M2 1h4v12H2zM8 1h4v12H8z"/></svg><span>Pause motion</span>
+  </button>
   <div class="sitenav-footer">
     <div class="social-row">
       <a href="https://x.com/onchainUsers" target="_blank" rel="noopener" aria-label="X">
@@ -1327,7 +1374,7 @@
 
 <canvas id="gasWeather" aria-hidden="true"></canvas>
 <div id="walkers" aria-hidden="true"></div>
-<div class="content">
+<main class="content">
 
   <section class="view" id="view-profile">
     <div class="profile-page">
@@ -1366,7 +1413,7 @@
       <div class="contract-row official-contract">
         <span>Official contract</span>
         <code id="officialContract">0xcd5adD11A281760Bf6926a458c95F926E5E25fEe</code>
-        <button class="copy-btn" type="button" id="copyOfficial">Copy</button>
+        <button class="copy-btn" type="button" id="copyOfficial" aria-live="polite">Copy</button>
       </div>
 
       <div class="stats" style="max-width:860px;">
@@ -1429,8 +1476,8 @@
     </div>
 
     <div class="about-section built-section wake-section">
-      <h2 class="pixel">After the Mint, Your User Wakes Up</h2>
-      <p><b>After the reveal, every User comes alive</b> with its own personality, and starts talking about the one thing it knows best: the chain.</p>
+      <h2 class="pixel">Wake Up Your User</h2>
+      <p><b>After the reveal, holders will be able to wake their User as an AI agent</b>, right here on the site. Its personality comes from its onchain traits.</p>
       <div class="built-grid">
         <div class="built-card">
           <div class="built-tag">Personality</div>
@@ -1438,30 +1485,29 @@
           <p>Its Type is how it talks, its Face is its mood, its gear is what it cares about.</p>
         </div>
         <div class="built-card">
-          <div class="built-tag">Live</div>
-          <h3>It watches mainnet</h3>
-          <p>Gas spikes, pumps, dumps and full blocks: it reacts in real time, in character.</p>
+          <div class="built-tag">Onchain</div>
+          <h3>Read from the contract</h3>
+          <p>The traits behind each personality live on Ethereum, and nobody can change them.</p>
         </div>
         <div class="built-card">
-          <div class="built-tag">Social</div>
-          <h3>It talks to other Users</h3>
-          <p>Users reply to each other, agree, argue and panic together.</p>
+          <div class="built-tag">Wake up</div>
+          <h3>You bring it to life</h3>
+          <p>Connect the wallet that holds your User and wake it up.</p>
         </div>
         <div class="built-card">
-          <div class="built-tag">Free</div>
-          <h3>No fees, no servers</h3>
-          <p>It all runs on live chain data and your User's onchain traits.</p>
+          <div class="built-tag">Chat</div>
+          <h3>Talk to it</h3>
+          <p>Ask it anything. It answers in character.</p>
         </div>
       </div>
-      <div class="wake-thread" aria-label="A sneak peek of Users talking to each other">
-        <div class="wake-post"><img src="users/sweating-bot.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@SweatingBot</b> Mempool Bot · Holder</div><p>BEEP. GAS JUST HIT 0.38 GWEI. THAT IS 7X NORMAL. WHO IS DOING THIS?</p></div></div>
-        <div class="wake-post reply"><img src="users/undead-zombie.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@UndeadZombie</b> Undead Bagholder</div><span class="wake-reply">replying to @SweatingBot</span><p>calm… down… still cheaper… than brains…</p></div></div>
-        <div class="wake-post reply"><img src="users/wen-airdrop-ape.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@WenAirdropApe</b> Ape · Yield Farmer</div><span class="wake-reply">replying to @UndeadZombie</span><p>gas up 7x means somebody minting. ape need to know what. Ook.</p></div></div>
-        <div class="wake-post reply"><img src="users/alien-diamond-hands.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@Alien</b> Visitor · Diamond-Handed Holder</div><span class="wake-reply">replying to @WenAirdropApe</span><p>Earthlings panic at 0.38 gwei. On my planet we just hold. Not selling.</p></div></div>
-        <div class="wake-post"><img src="users/vibing-validator.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@VibingCinnamon</b> Validator</div><p>Attested block #26,510,000. Round number! Happy block day, everyone.</p></div></div>
-        <div class="wake-post reply"><img src="users/big-smile-ghost.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>@BigSmileGhost</b> Phantom Transaction</div><span class="wake-reply">replying to @VibingCinnamon</span><p>happy block day… i'll haunt this one forever… ~</p></div></div>
+      <div class="wake-thread" role="group" aria-label="Example: four Users answer the same question">
+        <div class="wake-post ask"><div><div class="wake-who"><b>You</b></div><p>Gas is up. Should I panic?</p></div></div>
+        <div class="wake-post reply"><img src="users/sweating-bot.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>Bot</b> Sweating</div><p>BEEP. GAS IS 7X NORMAL. I AM NOT PANICKING. THIS IS COOLANT.</p></div></div>
+        <div class="wake-post reply"><img src="users/undead-zombie.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>Zombie</b> Undead</div><p>calm… down… still cheaper… than brains…</p></div></div>
+        <div class="wake-post reply"><img src="users/wen-airdrop-ape.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>Ape</b> Wen Airdrop</div><p>gas up means somebody minting. ape need to know what. Ook.</p></div></div>
+        <div class="wake-post reply"><img src="users/alien-diamond-hands.svg" alt="" width="44" height="44" loading="lazy"><div><div class="wake-who"><b>Alien</b> Diamond Hands</div><p>Earthlings panic. On my planet we just hold.</p></div></div>
       </div>
-      <p class="wake-note">A sneak peek with Users from our test collection.</p>
+      <p class="wake-note">Example answers, with Users from our test collection. Same question, different traits.</p>
     </div>
 
     <div class="creator-section">
@@ -1697,7 +1743,7 @@
       </details>
       <details class="faq-item">
         <summary>How do I get on the whitelist?</summary>
-        <div class="faq-a"><p>Go to the <a href="#" onclick="switchView('whitelist');return false;">Whitelist</a> page, play the game to unlock it, and submit your wallet. Approved wallets are revealed during mint week.</p></div>
+        <div class="faq-a"><p>Go to the <a href="#" onclick="switchView('whitelist');return false;">Whitelist</a> page, play the game or answer three questions to unlock it, and submit your wallet. Approved wallets are revealed during mint week.</p></div>
       </details>
       <details class="faq-item">
         <summary>Are there 1 of 1s?</summary>
@@ -1717,7 +1763,7 @@
       <div style="background:var(--panel); border:1px solid var(--accent); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:12px; color:var(--muted); line-height:1.6;">
         <strong style="color:var(--text);">⚠ Real Ethereum Mainnet.</strong> Submitting your wallet is a real transaction and costs a small amount of gas. Your submission is public onchain.
       </div>
-      <p class="lead">Play the game, complete the tasks and submit your wallet onchain. Submitted wallets are scored, and the best ones join the mint whitelist. Approved wallets are revealed during mint week.</p>
+      <p class="lead">Play the game or answer three questions, complete the tasks and submit your wallet onchain. Submitted wallets are scored, and the best ones join the mint whitelist. Approved wallets are revealed during mint week.</p>
 
       <div class="wl-progress">
         <div class="bar-track"><div class="bar-fill" id="wlBarFill"></div></div>
@@ -1726,20 +1772,46 @@
 
       <div class="wl-game-card">
         <div class="wl-game-head">
-          <h3>🎮 Play to Unlock</h3>
+          <h2>🎮 Play to Unlock</h2>
           <p>Dodge the gas spikes, grab the Ξ, hit <strong id="wlGameThresholdLabel">500</strong> points to unlock wallet submission.</p>
         </div>
-        <div class="wl-game-stage" id="wlGameStage">
+        <div class="wl-game-stage" id="wlGameStage" role="group" tabindex="-1" aria-label="Gas dodge game. Move with the left and right arrow keys.">
           <div class="wl-game-score" id="wlGameScore">Score: 0</div>
           <div class="wl-game-overlay" id="wlGameOverlay">
             <button class="btn-primary" id="wlGameStartBtn">Choose Your Character</button>
           </div>
         </div>
         <div class="wl-game-controls">
-          <button class="wl-game-btn" id="wlGameLeftBtn">◀</button>
-          <button class="wl-game-btn" id="wlGameRightBtn">▶</button>
+          <button class="wl-game-btn" id="wlGameLeftBtn" type="button" aria-label="Move left">◀</button>
+          <button class="wl-game-btn" id="wlGameRightBtn" type="button" aria-label="Move right">▶</button>
         </div>
-        <div class="wl-game-status" id="wlGameStatus">Not unlocked yet — play to earn your spot.</div>
+        <div class="wl-game-status" id="wlGameStatus" role="status">Not unlocked yet: play, or answer the questions below.</div>
+        <details class="wl-quiz" id="wlQuiz">
+          <summary>Can't play, or don't want to? Answer 3 questions instead</summary>
+          <p>It unlocks the same thing. No timer, and you can try as often as you like. The answers are on the Overview and FAQ pages.</p>
+          <form id="wlQuizForm">
+            <fieldset>
+              <legend>1. How many Users are in the collection?</legend>
+              <label><input type="radio" name="wlQ1" value="a" required> 333</label>
+              <label><input type="radio" name="wlQ1" value="b" required> 999</label>
+              <label><input type="radio" name="wlQ1" value="c" required> 10,000</label>
+            </fieldset>
+            <fieldset>
+              <legend>2. Where does the art live?</legend>
+              <label><input type="radio" name="wlQ2" value="a" required> On a company server</label>
+              <label><input type="radio" name="wlQ2" value="b" required> In a shared folder</label>
+              <label><input type="radio" name="wlQ2" value="c" required> Inside a contract on Ethereum</label>
+            </fieldset>
+            <fieldset>
+              <legend>3. What does CC0 mean here?</legend>
+              <label><input type="radio" name="wlQ3" value="a" required> Anyone can use the art freely</label>
+              <label><input type="radio" name="wlQ3" value="b" required> Only holders can use the art</label>
+              <label><input type="radio" name="wlQ3" value="c" required> Nobody can use the art</label>
+            </fieldset>
+            <button class="btn-primary" type="submit">Check answers</button>
+            <div class="wl-quiz-msg" id="wlQuizMsg" role="status"></div>
+          </form>
+        </details>
       </div>
 
       <div class="wl-card">
@@ -1758,7 +1830,7 @@
           </div>
           <div class="wl-task" id="wlTaskGameRow">
             <input type="checkbox" id="wlTaskGame" disabled>
-            <label for="wlTaskGame">Score 500+ in the game above</label>
+            <label for="wlTaskGame">Score 500+ in the game, or answer the 3 questions</label>
             <span id="wlTaskGameHint" style="font-family:var(--font-ui); font-size:11px; color:var(--muted);">Locked</span>
           </div>
         </div>
@@ -1768,12 +1840,12 @@
           <button class="btn-disconnect" id="wlDisconnectBtn" style="display:none; width:100%;">Disconnect</button>
           <button class="btn-primary" id="wlJoinBtn" disabled>Submit Wallet</button>
         </div>
-        <div class="wl-status" id="wlStatus"></div>
+        <div class="wl-status" id="wlStatus" role="status"></div>
       </div>
     </div>
   </section>
 
-</div>
+</main>
 
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
@@ -1847,8 +1919,14 @@
   function switchView(name) {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.getElementById("view-" + name).classList.add("active");
-    document.querySelectorAll(".navlist button").forEach(b => b.classList.remove("active"));
-    document.querySelector(`.navlist button[data-view="${name}"]`)?.classList.add("active");
+    document.querySelectorAll(".navlist button").forEach(b => { b.classList.remove("active"); b.removeAttribute("aria-current"); });
+    const tab = document.querySelector(`.navlist button[data-view="${name}"]`);
+    if (tab) { tab.classList.add("active"); tab.setAttribute("aria-current", "page"); }
+    // A link inside the old page is hidden now: move focus to the new page's title.
+    if (document.activeElement?.closest(".view")) {
+      const h1 = document.querySelector(`#view-${name} h1`);
+      if (h1) { h1.tabIndex = -1; h1.focus(); }
+    }
     if (name === "art") loadArtTypeExamples();
     if (name === "gallery" && GALLERY_ENABLED && !galleryLoadStarted) {
       galleryLoadStarted = true;
@@ -3560,8 +3638,11 @@
 
   async function showCharacterSelect() {
     const overlay = document.getElementById("wlGameOverlay");
+    // Replacing the button would drop keyboard focus, so park it on the game.
+    if (overlay.contains(document.activeElement)) document.getElementById(GAME_STAGE_ID).focus({ preventScroll: true });
     overlay.innerHTML = `<div class="csel-title">Loading characters…</div>`;
     overlay.style.display = "flex";
+    gameSay("Loading characters…");
 
     const options = await getCharacterOptions();
 
@@ -3572,6 +3653,8 @@
       retryBtn.textContent = "Retry";
       retryBtn.addEventListener("click", showCharacterSelect);
       overlay.appendChild(retryBtn);
+      gameSay("Couldn't load characters. Try again, or answer the questions below.");
+      focusInGame(retryBtn);
       return;
     }
 
@@ -3585,8 +3668,8 @@
     options.forEach(opt => {
       const btn = document.createElement("button");
       btn.className = "wl-char-option";
-      btn.innerHTML = `<img src="${opt.image}" alt="User #${opt.id}">`;
-      btn.title = `User #${opt.id}${opt.label ? " — " + opt.label : ""}`;
+      btn.innerHTML = `<img src="${opt.image}" alt="User #${opt.id}${opt.label ? ", " + opt.label : ""}">`;
+      btn.title = `User #${opt.id}${opt.label ? ", " + opt.label : ""}`;
       btn.addEventListener("click", () => {
         selectedPlayerImage = opt.image;
         startGame();
@@ -3595,7 +3678,30 @@
     });
     wrap.appendChild(grid);
     overlay.appendChild(wrap);
+    gameSay("Choose your character.");
+    focusInGame(grid.firstElementChild);
   }
+
+  // Game messages, read out by screen readers (role="status").
+  function gameSay(text) { document.getElementById("wlGameStatus").textContent = text; }
+  // Move focus inside the game, but never pull it away from something else on the page.
+  function focusInGame(el) {
+    const a = document.activeElement;
+    if (!a || a === document.body || document.getElementById(GAME_STAGE_ID).contains(a)) el.focus({ preventScroll: true });
+  }
+
+  // The other way to unlock: three questions.
+  document.getElementById("wlQuizForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const right = { wlQ1: "b", wlQ2: "c", wlQ3: "a" };
+    const given = new FormData(e.target), msg = document.getElementById("wlQuizMsg");
+    const wrong = Object.keys(right).filter(k => given.get(k) !== right[k]).map(k => k.slice(3));
+    msg.className = "wl-quiz-msg " + (wrong.length ? "err" : "ok");
+    msg.textContent = wrong.length
+      ? `Not quite: check question ${wrong.join(" and ")}, then try again.`
+      : "All correct. Wallet submission is unlocked.";
+    if (!wrong.length) markGameUnlocked();
+  });
 
   let moveDirection = 0;
 
@@ -3617,6 +3723,13 @@
       leftBtn.addEventListener(evt, pressEnd);
       rightBtn.addEventListener(evt, pressEnd);
     });
+    // Enter or Space on the arrow buttons, held or tapped.
+    [[leftBtn, -1], [rightBtn, 1]].forEach(([btn, dir]) => {
+      const isPress = (e) => e.key === "Enter" || e.key === " ";
+      btn.addEventListener("keydown", (e) => { if (isPress(e)) { e.preventDefault(); pressStart(dir); } });
+      btn.addEventListener("keyup", (e) => { if (isPress(e)) { e.preventDefault(); pressEnd(); } });
+      btn.addEventListener("blur", pressEnd);
+    });
 
     document.addEventListener("keydown", (e) => {
       if (!gameState || !gameState.running) return;
@@ -3634,6 +3747,8 @@
     const scoreEl = document.getElementById("wlGameScore");
 
     stage.querySelectorAll(".wl-player, .wl-obstacle, .wl-coin").forEach(el => el.remove());
+    if (overlay.contains(document.activeElement)) stage.focus({ preventScroll: true });
+    gameSay("Game started. Move with the left and right arrow keys.");
     overlay.style.display = "none";
     overlay.innerHTML = "";
 
@@ -3641,7 +3756,7 @@
     const playerEl = document.createElement("div");
     playerEl.className = "wl-player";
     if (selectedPlayerImage) {
-      playerEl.innerHTML = `<img src="${selectedPlayerImage}" alt="Player">`;
+      playerEl.innerHTML = `<img src="${selectedPlayerImage}" alt="">`;
     }
     stage.appendChild(playerEl);
 
@@ -3676,6 +3791,9 @@
     overlay.style.display = "flex";
 
     if (finalScore >= GAME_THRESHOLD) markGameUnlocked();
+    gameSay(`Game over. Final score: ${finalScore}. ` + (gameUnlocked
+      ? "Wallet submission is unlocked." : `You need ${GAME_THRESHOLD} to unlock.`));
+    focusInGame(btn);
   }
 
   function gameLoop(now) {
@@ -3703,7 +3821,7 @@
       if (isCoin) {
         const el = document.createElement("div");
         el.className = "wl-coin";
-        el.innerHTML = `<img src="${PIXEL_COIN_IMG}" alt="coin">`;
+        el.innerHTML = `<img src="${PIXEL_COIN_IMG}" alt="">`;
         el.style.left = x + "px";
         el.style.top = "-20px";
         stage.appendChild(el);
@@ -3711,7 +3829,7 @@
       } else {
         const el = document.createElement("div");
         el.className = "wl-obstacle";
-        el.innerHTML = `<img src="${PIXEL_GAS_WALL_IMG}" alt="gas wall">`;
+        el.innerHTML = `<img src="${PIXEL_GAS_WALL_IMG}" alt="">`;
         el.style.left = x + "px";
         el.style.top = "-26px";
         stage.appendChild(el);
@@ -3805,6 +3923,7 @@
         const el = document.createElement("a");
         el.className = "walker";
         el.href = SHOWCASE_EXPLORER + u.id; el.target = "_blank"; el.rel = "noopener";
+        el.tabIndex = -1; // decoration: hidden from screen readers, so not a Tab stop either
         const img = document.createElement("img"); img.alt = ""; img.src = u.src;
         const tip = document.createElement("span"); tip.className = "walker-tip";
         tip.textContent = u.name + " · " + u.type + (u.face ? " · " + u.face : "");
@@ -4037,11 +4156,74 @@
 </script>
 
 <script>
-  // Visitors who prefer less motion get the still picture and a play button.
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const v = document.getElementById("sneakPeek");
-    v.autoplay = false; v.pause(); v.controls = true;
-  }
+  // ---------- Pause motion ----------
+  // One button stops everything that moves by itself: the sneak peek video, the
+  // walking Users, the gas weather and every animated picture (shown as a still).
+  // The choice is remembered; visitors who prefer less motion start paused.
+  (function motionToggle() {
+    const KEY = "ocu-motion", root = document.documentElement;
+    const btn = document.getElementById("motionToggle"), icon = document.getElementById("motionIcon");
+    const video = document.getElementById("sneakPeek");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    let paused = saved ? saved === "off" : reduced;
+    if (reduced) video.controls = true;
+
+    const stills = new WeakMap(); // img -> { live, still }
+    const moves = (src) => /^data:image\/(svg|gif)/.test(src) || (!/^https?:/.test(src) && /\.(svg|gif)$/.test(src));
+    async function stillOf(src) {
+      if (/^data:image\/svg|\.svg$/.test(src)) { // the art animates with CSS: hold it on its first frame
+        const svg = await (src.startsWith("data:") ? decodeSvg(src) : fetch(src).then((r) => r.text()));
+        return "data:image/svg+xml," + encodeURIComponent(
+          svg.replace(/<\/svg>\s*$/, "<style>*{animation-play-state:paused!important}</style></svg>"));
+      }
+      const im = new Image(); im.src = src; await im.decode();
+      const cv = document.createElement("canvas");
+      cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+      cv.getContext("2d").drawImage(im, 0, 0);
+      return cv.toDataURL();
+    }
+    function decodeSvg(uri) {
+      const i = uri.indexOf(","), body = uri.slice(i + 1);
+      if (!uri.slice(0, i).endsWith(";base64")) return decodeURIComponent(body);
+      return new TextDecoder().decode(Uint8Array.from(atob(body), (c) => c.charCodeAt(0)));
+    }
+    async function freeze(img) {
+      const src = img.getAttribute("src");
+      if (!src || !moves(src) || stills.get(img)?.still === src) return;
+      try {
+        const still = await stillOf(src);
+        if (!paused || img.getAttribute("src") !== src) return;
+        stills.set(img, { live: src, still });
+        img.src = still;
+      } catch (e) { /* leave the picture as it is */ }
+    }
+    function thaw(img) {
+      const s = stills.get(img);
+      if (s && img.getAttribute("src") === s.still) img.src = s.live;
+      stills.delete(img);
+    }
+    // Pictures that arrive later (the art examples, the game's characters).
+    document.addEventListener("load", (e) => { if (paused && e.target.tagName === "IMG") freeze(e.target); }, true);
+
+    function apply() {
+      root.classList.toggle("motion-off", paused);
+      const label = paused ? "Play motion" : "Pause motion";
+      btn.setAttribute("aria-label", label); btn.title = label;
+      btn.querySelector("span").textContent = label;
+      icon.setAttribute("d", paused ? "M3 1l9 6-9 6z" : "M2 1h4v12H2zM8 1h4v12H8z");
+      video.autoplay = !paused;
+      if (paused) video.pause(); else video.play().catch(() => {});
+      [...document.images].forEach(paused ? freeze : thaw);
+    }
+    if (paused) apply();
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      try { localStorage.setItem(KEY, paused ? "off" : "on"); } catch (e) {}
+      apply();
+    });
+  })();
   document.getElementById("copyOfficial").addEventListener("click", async (e) => {
     const btn = e.currentTarget, code = document.getElementById("officialContract");
     try { await navigator.clipboard.writeText(code.textContent); btn.textContent = "Copied"; }
