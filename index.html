@@ -633,7 +633,7 @@
 
   .whitelist-page{
     padding:90px 48px 100px;
-    max-width:640px;
+    max-width:820px;
   }
   /* Live chain ticker: ETH price (Chainlink feed) + gas + block, read from mainnet */
   .chain-ticker{
@@ -788,6 +788,24 @@
   .wl-check .btn-primary{ width:100%; }
   .wl-check .wl-status{ overflow-wrap:anywhere; }
   .wl-check .wl-status:empty{ margin-top:0; }
+
+  .phase-title{ font-size:22px; margin:52px 0 18px; }
+  .phase-list{ list-style:none; margin:0; padding:0; border:1px solid var(--border); background:var(--panel); }
+  .phase{ display:grid; grid-template-columns:118px 1fr 132px; gap:18px; padding:18px 20px; border-bottom:1px solid var(--border); border-left:4px solid transparent; }
+  .phase:last-child{ border-bottom:0; }
+  .phase.mine{ border-left-color:var(--good); background:var(--panel2); }
+  .phase h3{ margin:0 0 4px; font-size:16px; color:var(--text); }
+  .phase p{ margin:0; font-size:13px; line-height:1.6; color:var(--muted); }
+  .phase-time, .phase-price{ font-family:var(--font-ui); font-size:13px; line-height:1.6; color:var(--text); }
+  .phase-price{ text-align:right; }
+  .phase-price b{ display:block; font-weight:600; }
+  .phase-local, .phase-price span{ display:block; font-size:12px; color:var(--muted); }
+  .phase-you{ margin-left:10px; font-family:var(--font-ui); font-size:12px; font-weight:600; color:var(--good); }
+  .phase-note{ margin:18px 0 0; font-size:13px; line-height:1.7; color:var(--muted); }
+  @media (max-width:600px){
+    .phase{ grid-template-columns:1fr auto; gap:8px 14px; padding:16px; }
+    .phase-main{ grid-column:1 / -1; grid-row:2; }
+  }
 
   .wl-game-card{
     background:var(--panel);
@@ -1372,7 +1390,7 @@
     <!-- Profile and Gallery come back at mint. -->
     <button class="active" aria-current="page" data-view="overview"><span class="navnum">01</span>Overview</button>
     <button data-view="art"><span class="navnum">02</span>The Art</button>
-    <button data-view="whitelist"><span class="navnum">03</span>Whitelist</button>
+    <button data-view="whitelist"><span class="navnum">03</span>Mint</button>
     <button data-view="faq"><span class="navnum">04</span>FAQ</button>
   </div>
   <button class="motion-toggle" id="motionToggle" type="button" aria-label="Pause motion" title="Pause motion">
@@ -1431,8 +1449,8 @@
       <h1 class="pixel">ONCHAIN<br><span>USERS</span></h1>
       <p class="lead">999 hand-drawn pixel Users, the people of the world computer. Fully onchain on Ethereum, and CC0.</p>
       <div class="hero-actions">
-        <button class="btn-primary" disabled title="The mint opens Saturday, January 2">Mint: Saturday, January 2</button>
-        <button class="btn-secondary" onclick="switchView('whitelist')">Whitelist Closed</button>
+        <button class="btn-primary" disabled title="The mint opens Saturday, January 2, at 12 PM EST">Mint: Saturday, January 2, 12 PM EST</button>
+        <button class="btn-secondary" onclick="switchView('whitelist')">Check Your Phase</button>
         <a class="btn-secondary" href="https://opensea.io/collection/on-chain-users" target="_blank" rel="noopener">View on OpenSea</a>
       </div>
       <div class="contract-row official-contract">
@@ -1445,7 +1463,7 @@
         <div class="stat"><div class="num">Ethereum</div><div class="lbl">Mint Network</div></div>
         <div class="stat"><div class="num" id="statSupply">999</div><div class="lbl">Supply</div></div>
         <div class="stat"><div class="num" id="statMinted">TBD</div><div class="lbl">Minted</div></div>
-        <div class="stat"><div class="num" id="statMintPrice" style="white-space:nowrap;" aria-label="0.00169 ETH">0.00169<svg class="eth-icon" viewBox="0 0 10 16" aria-hidden="true"><path fill="currentColor" d="M5 0 0 8.1 5 11 10 8.1zM0 9.2 5 16l5-6.8L5 12.1z"/></svg></div><div class="lbl">Mint Price</div></div>
+        <div class="stat"><div class="num" id="statMintPrice" style="white-space:nowrap;" aria-label="From 0.00169 ETH">From 0.00169<svg class="eth-icon" viewBox="0 0 10 16" aria-hidden="true"><path fill="currentColor" d="M5 0 0 8.1 5 11 10 8.1zM0 9.2 5 16l5-6.8L5 12.1z"/></svg></div><div class="lbl">Mint Price</div></div>
         <div class="stat"><div class="num">100%</div><div class="lbl">Onchain</div></div>
         <div class="stat"><div class="num">CC0</div><div class="lbl">License</div></div>
       </div>
@@ -1562,7 +1580,7 @@
         <h1 class="pixel">Gallery opens<br>at mint.</h1>
         <p>The full gallery of all 999 Onchain Users will be available here once the collection is minted on Ethereum, read straight from the final contract.</p>
         <p>Until then, every character stays a surprise: all Users are revealed together after the mint, shuffled by Chainlink VRF.</p>
-        <button class="btn-secondary" type="button" onclick="switchView('whitelist')">Whitelist Closed</button>
+        <button class="btn-secondary" type="button" onclick="switchView('whitelist')">Check Your Phase</button>
       </div>
       <!-- The pre-mint preview gallery (old Sepolia test contract) is disabled
            until mint. Kept hidden so the rest of the page's scripts still find
@@ -1752,7 +1770,7 @@
       </details>
       <details class="faq-item">
         <summary>How many Users, and what does a mint cost?</summary>
-        <div class="faq-a"><p>999 Users, at 0.00169 ETH each, on Ethereum.</p></div>
+        <div class="faq-a"><p>999 Users on Ethereum. The price depends on the phase: 0.00169 ETH in GTD and FCFS, 0.0045 ETH in Second Chance and 0.005 ETH in Public. See the <a href="#" onclick="switchView('whitelist');return false;">mint schedule</a>. 50 Users are reserved for the artist, and collaborators mint one each for free.</p></div>
       </details>
       <details class="faq-item">
         <summary>Which User will I get?</summary>
@@ -1760,15 +1778,15 @@
       </details>
       <details class="faq-item">
         <summary>When is the mint?</summary>
-        <div class="faq-a"><p><b>Saturday, January 2, 2027</b>, on Ethereum through OpenSea. The start time will be announced on X by <a href="https://x.com/onchainUsers" target="_blank" rel="noopener">@onchainUsers</a> and <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a>. Only trust links from those two accounts or this website.</p></div>
+        <div class="faq-a"><p><b>Saturday, January 2, 2027</b>, on Ethereum through OpenSea. It starts at <b>12 PM EST</b> and runs in phases. Any change will be announced on X by <a href="https://x.com/onchainUsers" target="_blank" rel="noopener">@onchainUsers</a> and <a href="https://x.com/EdOnChain" target="_blank" rel="noopener">@EdOnChain</a>. Only trust links from those two accounts or this website.</p></div>
       </details>
       <details class="faq-item">
         <summary>What is the official contract?</summary>
         <div class="faq-a"><p><code class="faq-contract">0xcd5adD11A281760Bf6926a458c95F926E5E25fEe</code> on Ethereum. It has one official collection page: <a href="https://opensea.io/collection/on-chain-users" target="_blank" rel="noopener">On Chain Users on OpenSea</a>. Any other contract or collection using this name is fake.</p></div>
       </details>
       <details class="faq-item">
-        <summary>Is the whitelist still open?</summary>
-        <div class="faq-a"><p>The <a href="#" onclick="switchView('whitelist');return false;">whitelist</a> is closed for now. All 2,000 spots for submitting a wallet are taken. You can check if yours was submitted on that page. If it was, there is nothing else to do: approved wallets are revealed during mint week.</p></div>
+        <summary>Which phase am I in?</summary>
+        <div class="faq-a"><p>Paste your address on the <a href="#" onclick="switchView('whitelist');return false;">Mint</a> page to see your phase, price and start time. You don't connect your wallet or sign anything. Not on a list? The public phase is open to everyone.</p></div>
       </details>
       <details class="faq-item">
         <summary>Are there 1 of 1s?</summary>
@@ -1783,24 +1801,53 @@
 
   <section class="view" id="view-whitelist">
     <div class="whitelist-page">
-      <div class="eyebrow">03 · Whitelist</div>
-      <h1 class="pixel">Whitelist<br>Closed</h1>
-      <p class="lead">The whitelist is closed for now. All 2,000 wallets are in, thank you!</p>
-      <p class="lead">Already submitted? There is nothing else to do. Submitted wallets are scored, and the best ones join the mint whitelist. Approved wallets are revealed during mint week.</p>
-
-      <div class="wl-progress">
-        <div class="bar-track"><div class="bar-fill" id="wlBarFill"></div></div>
-        <div class="count" id="wlCount">Loading submission stats…</div>
-      </div>
+      <div class="eyebrow">03 · Mint</div>
+      <h1 class="pixel">Which Phase<br>Are You In?</h1>
+      <p class="lead">The mint opens Saturday, January 2, at 12 PM EST, on OpenSea. Check your wallet to see when you can mint.</p>
 
       <form class="wl-card wl-check" id="wlCheckForm" novalidate>
         <h2>Check Your Wallet</h2>
-        <p id="wlCheckHelp">See if your wallet was submitted. Paste the address only: no wallet connection, no signature.</p>
+        <p id="wlCheckHelp">Paste the address only: no wallet connection, no signature.</p>
         <label for="wlCheckInput">Wallet address or ENS name</label>
         <input type="text" id="wlCheckInput" placeholder="0x… or name.eth" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="wlCheckHelp">
         <button class="btn-primary" type="submit" id="wlCheckBtn">Check</button>
         <div class="wl-status" id="wlCheckStatus" role="status"></div>
       </form>
+
+      <h2 class="pixel phase-title">Mint Schedule</h2>
+      <ol class="phase-list">
+        <li class="phase" data-phase="artist">
+          <div class="phase-time"><time datetime="2027-01-02T12:00:00-05:00">12:00 PM EST</time><span class="phase-local"></span></div>
+          <div class="phase-main"><h3>Reserved / Artist<span class="phase-you" hidden>Your phase</span></h3><p>The artist's own Users, 50 in total</p></div>
+          <div class="phase-price"><b>Free</b><span>Up to 48</span></div>
+        </li>
+        <li class="phase" data-phase="collab">
+          <div class="phase-time"><time datetime="2027-01-02T12:30:00-05:00">12:30 PM EST</time><span class="phase-local"></span></div>
+          <div class="phase-main"><h3>Collaborators<span class="phase-you" hidden>Your phase</span></h3><p>Collaborators invited by the artist</p></div>
+          <div class="phase-price"><b>Free</b><span>Up to 1 per wallet</span></div>
+        </li>
+        <li class="phase" data-phase="gtd">
+          <div class="phase-time"><time datetime="2027-01-02T13:30:00-05:00">1:30 PM EST</time><span class="phase-local"></span></div>
+          <div class="phase-main"><h3>GTD<span class="phase-you" hidden>Your phase</span></h3><p>Guaranteed: top collectors from the whitelist, and holders of fully onchain Zombies and Undead Punks</p></div>
+          <div class="phase-price"><b>0.00169 ETH</b><span>Up to 2 per wallet</span></div>
+        </li>
+        <li class="phase" data-phase="fcfs">
+          <div class="phase-time"><time datetime="2027-01-02T17:30:00-05:00">5:30 PM EST</time><span class="phase-local"></span></div>
+          <div class="phase-main"><h3>FCFS<span class="phase-you" hidden>Your phase</span></h3><p>First come, first served: holders of Zombies On Base, The Undead Punks, Normies, 1337 Skulls, The Manings, DePunks Club and Argonauts</p></div>
+          <div class="phase-price"><b>0.00169 ETH</b><span>Up to 1 per wallet</span></div>
+        </li>
+        <li class="phase" data-phase="second">
+          <div class="phase-time"><time datetime="2027-01-02T19:30:00-05:00">7:30 PM EST</time><span class="phase-local"></span></div>
+          <div class="phase-main"><h3>Second Chance<span class="phase-you" hidden>Your phase</span></h3><p>More wallets from the whitelist</p></div>
+          <div class="phase-price"><b>0.0045 ETH</b><span>Up to 1 per wallet</span></div>
+        </li>
+        <li class="phase" data-phase="public">
+          <div class="phase-time"><time datetime="2027-01-02T20:30:00-05:00">8:30 PM EST</time><span class="phase-local"></span></div>
+          <div class="phase-main"><h3>Public<span class="phase-you" hidden>Your phase</span></h3><p>Open to everyone</p></div>
+          <div class="phase-price"><b>0.005 ETH</b><span>Up to 2 per wallet</span></div>
+        </li>
+      </ol>
+      <p class="phase-note">If all 999 Users are minted, later phases won't open. Limits add up if you are in more than one phase. Holder lists are finalized on Friday, January 1, in the evening. The only official links are on this site.</p>
 
       <!-- Whitelist closed 2026-12-28 (2,000 of 2,000). To reopen: remove "hidden"
            below and restore the texts on this page, the Overview button and the FAQ. -->
@@ -3518,16 +3565,33 @@
     }
   }
 
-  // Wallet checker: read only, asks the whitelist contract whether an address was submitted.
+  // Phase checker: looks the address up in phases.json (short fingerprints, no addresses). No wallet, no signature.
+  const PHASE_INFO = {};
+  document.querySelectorAll(".phase").forEach(li => {
+    const time = li.querySelector("time"), at = new Date(time.dateTime);
+    PHASE_INFO[li.dataset.phase] = { li, name: li.querySelector("h3").firstChild.textContent, est: time.textContent, price: li.querySelector(".phase-price b").textContent, limit: li.querySelector(".phase-price span").textContent.toLowerCase() };
+    if (at.getTimezoneOffset() !== 300) li.querySelector(".phase-local").textContent = at.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " your time";
+  });
+  let phaseData = null;
+  async function loadPhases() {
+    if (phaseData) return phaseData;
+    const res = await fetch("phases.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("phases.json " + res.status);
+    const d = await res.json(), sets = {};
+    for (const [k, v] of Object.entries(d.phases)) sets[k] = new Set(v.match(/.{10}/g) || []);
+    return (phaseData = { salt: d.salt, sets, scores: d.scores });
+  }
   document.getElementById("wlCheckForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const input = document.getElementById("wlCheckInput");
-    const btn = document.getElementById("wlCheckBtn");
-    const statusEl = document.getElementById("wlCheckStatus");
-    const say = (kind, text) => { statusEl.className = "wl-status " + kind; statusEl.textContent = text; };
+    const input = document.getElementById("wlCheckInput"), btn = document.getElementById("wlCheckBtn"), statusEl = document.getElementById("wlCheckStatus");
+    const say = (kind, ...lines) => {
+      statusEl.className = "wl-status " + kind;
+      statusEl.replaceChildren(...lines.map(t => Object.assign(document.createElement("div"), { textContent: t })));
+    };
     if (btn.disabled) return;
-    const typed = input.value.trim();
-    const isName = /^[^\s.]+(\.[^\s.]+)+$/.test(typed);
+    const mark = (keys) => Object.entries(PHASE_INFO).forEach(([k, p]) => { p.li.classList.toggle("mine", keys.includes(k)); p.li.querySelector(".phase-you").hidden = !keys.includes(k); });
+    mark([]);
+    const typed = input.value.trim(), isName = /^[^\s.]+(\.[^\s.]+)+$/.test(typed);
     let address = /^0x[0-9a-f]{40}$/i.test(typed) ? typed.toLowerCase() : null;
     input.setAttribute("aria-invalid", String(!address && !isName));
     if (!address && !isName) {
@@ -3536,19 +3600,19 @@
       return;
     }
     btn.disabled = true;
-    say("pending", "Checking the contract…");
+    say("pending", "Checking…");
     try {
-      const provider = await getWorkingMainnetProvider();
       if (!address) {
-        address = await provider.resolveName(typed.toLowerCase());
+        address = await (await getWorkingMainnetProvider()).resolveName(typed.toLowerCase());
         if (!address) { say("err", `No wallet found for ${typed}. Try the 0x address instead.`); return; }
       }
-      const contract = new ethers.Contract(WHITELIST_CONTRACT_ADDRESS, WHITELIST_ABI, provider);
-      const submitted = await contract.hasSubmitted(address);
-      const full = ethers.getAddress(address);
-      const short = full.slice(0, 6) + "…" + full.slice(-4);
-      if (submitted) say("ok", `✓ ${short} was submitted. Approved wallets are revealed during mint week.`);
-      else say("err", `✕ ${short} was not submitted. If you use more than one wallet, check the others too.`);
+      const d = await loadPhases(), full = ethers.getAddress(address.toLowerCase()), short = full.slice(0, 6) + "…" + full.slice(-4);
+      const print = ethers.sha256(ethers.toUtf8Bytes(d.salt + full.toLowerCase())).slice(2, 12);
+      const mine = Object.keys(d.sets).filter(k => d.sets[k].has(print)), score = d.scores[print];
+      const line = (k) => { const p = PHASE_INFO[k]; return `${p.name}: ${p.est}, ${p.price === "Free" ? "free" : p.price}, ${p.limit}`; };
+      mark(mine.length ? mine : ["public"]);
+      if (mine.length) say("ok", `✓ ${short} is on the list.`, ...mine.map(line), ...(score ? [`Collector score: ${score} out of 100`] : []), "You can also mint in Public if there are Users left.");
+      else say("pending", `${short} can mint in the public phase.`, line("public"));
     } catch (err) {
       console.error(err);
       say("err", "Could not check right now. Please try again in a moment.");
