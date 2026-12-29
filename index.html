@@ -769,6 +769,26 @@
   .wl-status.err{ color:var(--bad); }
   .wl-status.pending{ color:var(--accent); }
 
+  .wl-check h2{ margin:0 0 6px; font-size:15px; color:var(--text); }
+  .wl-check p{ margin:0 0 18px; font-size:13px; color:var(--muted); line-height:1.6; }
+  .wl-check label{ display:block; margin-bottom:8px; font-size:13px; color:var(--text); }
+  .wl-check input{
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    margin-bottom:12px;
+    background:var(--panel2);
+    border:1px solid var(--muted);
+    border-radius:0;
+    color:var(--text);
+    font-family:var(--font-ui);
+    font-size:16px; /* under 16px, iPhones zoom in on focus */
+  }
+  .wl-check input::placeholder{ color:var(--muted); opacity:1; }
+  .wl-check .btn-primary{ width:100%; }
+  .wl-check .wl-status{ overflow-wrap:anywhere; }
+  .wl-check .wl-status:empty{ margin-top:0; }
+
   .wl-game-card{
     background:var(--panel);
     border:1px solid var(--border);
@@ -1748,7 +1768,7 @@
       </details>
       <details class="faq-item">
         <summary>Is the whitelist still open?</summary>
-        <div class="faq-a"><p>The <a href="#" onclick="switchView('whitelist');return false;">whitelist</a> is closed for now. All 2,000 spots for submitting a wallet are taken. If you already submitted yours, there is nothing else to do: approved wallets are revealed during mint week.</p></div>
+        <div class="faq-a"><p>The <a href="#" onclick="switchView('whitelist');return false;">whitelist</a> is closed for now. All 2,000 spots for submitting a wallet are taken. You can check if yours was submitted on that page. If it was, there is nothing else to do: approved wallets are revealed during mint week.</p></div>
       </details>
       <details class="faq-item">
         <summary>Are there 1 of 1s?</summary>
@@ -1772,6 +1792,15 @@
         <div class="bar-track"><div class="bar-fill" id="wlBarFill"></div></div>
         <div class="count" id="wlCount">Loading submission stats…</div>
       </div>
+
+      <form class="wl-card wl-check" id="wlCheckForm" novalidate>
+        <h2>Check Your Wallet</h2>
+        <p id="wlCheckHelp">See if your wallet was submitted. Paste the address only: no wallet connection, no signature.</p>
+        <label for="wlCheckInput">Wallet address or ENS name</label>
+        <input type="text" id="wlCheckInput" placeholder="0x… or name.eth" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="wlCheckHelp">
+        <button class="btn-primary" type="submit" id="wlCheckBtn">Check</button>
+        <div class="wl-status" id="wlCheckStatus" role="status"></div>
+      </form>
 
       <!-- Whitelist closed 2026-12-28 (2,000 of 2,000). To reopen: remove "hidden"
            below and restore the texts on this page, the Overview button and the FAQ. -->
@@ -3488,6 +3517,45 @@
       console.error(err);
     }
   }
+
+  // Wallet checker: read only, asks the whitelist contract whether an address was submitted.
+  document.getElementById("wlCheckForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("wlCheckInput");
+    const btn = document.getElementById("wlCheckBtn");
+    const statusEl = document.getElementById("wlCheckStatus");
+    const say = (kind, text) => { statusEl.className = "wl-status " + kind; statusEl.textContent = text; };
+    if (btn.disabled) return;
+    const typed = input.value.trim();
+    const isName = /^[^\s.]+(\.[^\s.]+)+$/.test(typed);
+    let address = /^0x[0-9a-f]{40}$/i.test(typed) ? typed.toLowerCase() : null;
+    input.setAttribute("aria-invalid", String(!address && !isName));
+    if (!address && !isName) {
+      say("err", typed ? "That isn't a full wallet address. It starts with 0x and has 42 characters." : "Enter a wallet address first.");
+      input.focus();
+      return;
+    }
+    btn.disabled = true;
+    say("pending", "Checking the contract…");
+    try {
+      const provider = await getWorkingMainnetProvider();
+      if (!address) {
+        address = await provider.resolveName(typed.toLowerCase());
+        if (!address) { say("err", `No wallet found for ${typed}. Try the 0x address instead.`); return; }
+      }
+      const contract = new ethers.Contract(WHITELIST_CONTRACT_ADDRESS, WHITELIST_ABI, provider);
+      const submitted = await contract.hasSubmitted(address);
+      const full = ethers.getAddress(address);
+      const short = full.slice(0, 6) + "…" + full.slice(-4);
+      if (submitted) say("ok", `✓ ${short} was submitted. Approved wallets are revealed during mint week.`);
+      else say("err", `✕ ${short} was not submitted. If you use more than one wallet, check the others too.`);
+    } catch (err) {
+      console.error(err);
+      say("err", "Could not check right now. Please try again in a moment.");
+    } finally {
+      btn.disabled = false;
+    }
+  });
 
   document.getElementById("wlConnectBtn").addEventListener("click", connectWallet);
   document.getElementById("wlDisconnectBtn").addEventListener("click", disconnectWallet);
