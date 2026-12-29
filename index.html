@@ -681,6 +681,7 @@
     line-height:1.8;
     margin:0 0 40px;
   }
+  .whitelist-page p.lead:has(+ p.lead){ margin-bottom:16px; }
   .wl-progress{
     max-width:400px;
     margin-bottom:36px;
@@ -1411,7 +1412,7 @@
       <p class="lead">999 hand-drawn pixel Users, the people of the world computer. Fully onchain on Ethereum, and CC0.</p>
       <div class="hero-actions">
         <button class="btn-primary" disabled title="The mint opens Saturday, January 2">Mint: Saturday, January 2</button>
-        <button class="btn-secondary" onclick="switchView('whitelist')">Join the Whitelist</button>
+        <button class="btn-secondary" onclick="switchView('whitelist')">Whitelist Closed</button>
         <a class="btn-secondary" href="https://opensea.io/collection/on-chain-users" target="_blank" rel="noopener">View on OpenSea</a>
       </div>
       <div class="contract-row official-contract">
@@ -1541,7 +1542,7 @@
         <h1 class="pixel">Gallery opens<br>at mint.</h1>
         <p>The full gallery of all 999 Onchain Users will be available here once the collection is minted on Ethereum, read straight from the final contract.</p>
         <p>Until then, every character stays a surprise: all Users are revealed together after the mint, shuffled by Chainlink VRF.</p>
-        <button class="btn-secondary" type="button" onclick="switchView('whitelist')">Join the Whitelist</button>
+        <button class="btn-secondary" type="button" onclick="switchView('whitelist')">Whitelist Closed</button>
       </div>
       <!-- The pre-mint preview gallery (old Sepolia test contract) is disabled
            until mint. Kept hidden so the rest of the page's scripts still find
@@ -1746,8 +1747,8 @@
         <div class="faq-a"><p><code class="faq-contract">0xcd5adD11A281760Bf6926a458c95F926E5E25fEe</code> on Ethereum. It has one official collection page: <a href="https://opensea.io/collection/on-chain-users" target="_blank" rel="noopener">On Chain Users on OpenSea</a>. Any other contract or collection using this name is fake.</p></div>
       </details>
       <details class="faq-item">
-        <summary>How do I get on the whitelist?</summary>
-        <div class="faq-a"><p>Go to the <a href="#" onclick="switchView('whitelist');return false;">Whitelist</a> page, play the game or answer three questions to unlock it, and submit your wallet. Approved wallets are revealed during mint week.</p></div>
+        <summary>Is the whitelist still open?</summary>
+        <div class="faq-a"><p>The <a href="#" onclick="switchView('whitelist');return false;">whitelist</a> is closed for now. All 2,000 spots for submitting a wallet are taken. If you already submitted yours, there is nothing else to do: approved wallets are revealed during mint week.</p></div>
       </details>
       <details class="faq-item">
         <summary>Are there 1 of 1s?</summary>
@@ -1763,16 +1764,19 @@
   <section class="view" id="view-whitelist">
     <div class="whitelist-page">
       <div class="eyebrow">03 · Whitelist</div>
-      <h1 class="pixel">Submit Your<br>Wallet</h1>
-      <div style="background:var(--panel); border:1px solid var(--accent); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:12px; color:var(--muted); line-height:1.6;">
-        <strong style="color:var(--text);">⚠ Real Ethereum Mainnet.</strong> Submitting your wallet is a real transaction and costs a small amount of gas. Your submission is public onchain.
-      </div>
-      <p class="lead">Play the game or answer three questions, complete the tasks and submit your wallet onchain. Submitted wallets are scored, and the best ones join the mint whitelist. Approved wallets are revealed during mint week.</p>
+      <h1 class="pixel">Whitelist<br>Closed</h1>
+      <p class="lead">The whitelist is closed for now. All 2,000 wallets are in, thank you!</p>
+      <p class="lead">Already submitted? There is nothing else to do. Submitted wallets are scored, and the best ones join the mint whitelist. Approved wallets are revealed during mint week.</p>
 
       <div class="wl-progress">
         <div class="bar-track"><div class="bar-fill" id="wlBarFill"></div></div>
         <div class="count" id="wlCount">Loading submission stats…</div>
       </div>
+
+      <!-- Whitelist closed 2026-12-28 (2,000 of 2,000). To reopen: remove "hidden"
+           below and restore the texts on this page, the Overview button and the FAQ. -->
+      <div id="wlOpenOnly" hidden>
+      <p class="lead"><strong>⚠ Real Ethereum Mainnet.</strong> Submitting your wallet is a real transaction and costs a small amount of gas. Your submission is public onchain.</p>
 
       <div class="wl-game-card">
         <div class="wl-game-head">
@@ -1845,6 +1849,7 @@
           <button class="btn-primary" id="wlJoinBtn" disabled>Submit Wallet</button>
         </div>
         <div class="wl-status" id="wlStatus" role="status"></div>
+      </div>
       </div>
     </div>
   </section>
@@ -3477,7 +3482,7 @@
       const maxN = Number(max);
       const pct = maxN > 0 ? Math.min(100, (totalN / maxN) * 100) : 0;
       barEl.style.width = pct + "%";
-      countEl.textContent = `${totalN} / ${maxN} wallets submitted`;
+      countEl.textContent = `${totalN.toLocaleString("en-US")} / ${maxN.toLocaleString("en-US")} wallets submitted`;
     } catch (err) {
       countEl.textContent = "Could not load submission stats.";
       console.error(err);
