@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ethereum-rpc.publicnode.com https://ethereum-sepolia-rpc.publicnode.com https://eth-mainnet.g.alchemy.com https://eth.drpc.org https://1rpc.io https://rpc.ankr.com https://cloudflare-eth.com https://rpc.sepolia.org; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ethereum-rpc.publicnode.com https://ethereum-sepolia-rpc.publicnode.com https://eth-mainnet.g.alchemy.com https://eth.drpc.org https://1rpc.io https://rpc.ankr.com https://cloudflare-eth.com https://sepolia.gateway.tenderly.co https://sepolia.drpc.org; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
   // Never run inside another site's frame (protects wallet actions from clickjacking).
@@ -1639,7 +1639,7 @@
       <p>Every User is one of ten Types. Most are Human, and the rest get rarer from there. Eight Types move: 340 Users are animated, in pure CSS inside the onchain image.</p>
       <div class="type-list">
           <div class="type-row">
-            <img data-token="5" alt="Human example (Sepolia test token #5)">
+            <img src="users/type-human.svg" loading="lazy" alt="Human example (Sepolia test token #5)">
             <div class="type-info">
               <div class="type-name">Human</div>
               <div class="type-note">Four skin tones: Mocha, Vanilla, Caramel and Cinnamon.</div>
@@ -1647,7 +1647,7 @@
             <div class="type-count"><b>651</b><span>65.2%</span><em>Still</em></div>
           </div>
           <div class="type-row">
-            <img data-token="2" alt="Glitch example (Sepolia test token #2)">
+            <img src="users/type-glitch.svg" loading="lazy" alt="Glitch example (Sepolia test token #2)">
             <div class="type-info">
               <div class="type-name">Glitch</div>
               <div class="type-note">Corrupted signal. The character tears and splits; the background holds.</div>
@@ -1655,7 +1655,7 @@
             <div class="type-count"><b>83</b><span>8.3%</span><em>Glitches</em></div>
           </div>
           <div class="type-row">
-            <img data-token="37" alt="Skinless example (Sepolia test token #37)">
+            <img src="users/type-skinless.svg" loading="lazy" alt="Skinless example (Sepolia test token #37)">
             <div class="type-info">
               <div class="type-name">Skinless</div>
               <div class="type-note">Everything exposed, nothing hidden.</div>
@@ -1663,7 +1663,7 @@
             <div class="type-count"><b>76</b><span>7.6%</span><em>Still</em></div>
           </div>
           <div class="type-row">
-            <img data-token="4" alt="Bot example (Sepolia test token #4)">
+            <img src="users/type-bot.svg" loading="lazy" alt="Bot example (Sepolia test token #4)">
             <div class="type-info">
               <div class="type-name">Bot</div>
               <div class="type-note">A scan line runs over the metal, endlessly checking the chain.</div>
@@ -1671,7 +1671,7 @@
             <div class="type-count"><b>49</b><span>4.9%</span><em>Scans</em></div>
           </div>
           <div class="type-row">
-            <img data-token="1" alt="Zombie example (Sepolia test token #1)">
+            <img src="users/type-zombie.svg" loading="lazy" alt="Zombie example (Sepolia test token #1)">
             <div class="type-info">
               <div class="type-name">Zombie</div>
               <div class="type-note">Still minting, still trading, long after they should have logged off.</div>
@@ -1695,7 +1695,7 @@
             <div class="type-count"><b>18</b><span>1.8%</span><em>Flickers</em></div>
           </div>
           <div class="type-row">
-            <img data-token="9" alt="Skull example (Sepolia test token #9)">
+            <img src="users/type-skull.svg" loading="lazy" alt="Skull example (Sepolia test token #9)">
             <div class="type-info">
               <div class="type-name">Skull</div>
               <div class="type-note">Bones that won't rest. Every few seconds they rattle.</div>
@@ -1703,7 +1703,7 @@
             <div class="type-count"><b>16</b><span>1.6%</span><em>Rattles</em></div>
           </div>
           <div class="type-row">
-            <img data-token="7" alt="Ape example (Sepolia test token #7)">
+            <img src="users/type-ape.svg" loading="lazy" alt="Ape example (Sepolia test token #7)">
             <div class="type-info">
               <div class="type-name">Ape</div>
               <div class="type-note">A nod to where a lot of us started, nodding along to the beat.</div>
@@ -1711,7 +1711,7 @@
             <div class="type-count"><b>13</b><span>1.3%</span><em>Bobs</em></div>
           </div>
           <div class="type-row">
-            <img data-token="10" alt="Alien example (Sepolia test token #10)">
+            <img src="users/type-alien.svg" loading="lazy" alt="Alien example (Sepolia test token #10)">
             <div class="type-info">
               <div class="type-name">Alien</div>
               <div class="type-note">The rarest Users of all, with a soft green glow.</div>
@@ -2015,7 +2015,6 @@
       const h1 = document.querySelector(`#view-${name} h1`);
       if (h1) { h1.tabIndex = -1; h1.focus(); }
     }
-    if (name === "art") loadArtTypeExamples();
     if (name === "gallery" && GALLERY_ENABLED && !galleryLoadStarted) {
       galleryLoadStarted = true;
       loadGallery();
@@ -2033,9 +2032,9 @@
   let galleryLoadStarted = false;
 
   const PUBLIC_RPCS = [
-    "https://ethereum-sepolia-rpc.publicnode.com",
-    "https://rpc.sepolia.org",
-    "https://rpc.ankr.com/eth_sepolia"
+    "https://sepolia.gateway.tenderly.co",
+    "https://sepolia.drpc.org",
+    "https://ethereum-sepolia-rpc.publicnode.com"
   ];
 
   const ABI = [
@@ -4142,25 +4141,6 @@
   // Token ids start at 1.
   const pickShowcaseIds = (count, exclude) =>
     pickUniqueRandomIds(count, showcaseTotal, (exclude || []).map(id => id - 1)).map(i => i + 1);
-
-  // 05 · The Art: Type examples, read live from the Sepolia test tokens on first visit.
-  let artTypesLoaded = false;
-  async function loadArtTypeExamples() {
-    if (artTypesLoaded) return;
-    artTypesLoaded = true;
-    try {
-      await ensureShowcaseContract();
-      document.querySelectorAll("#view-art img[data-token]").forEach(async (img) => {
-        try {
-          const svg = await showcaseContract.tokenSVG(Number(img.dataset.token));
-          img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
-        } catch (e) { console.error("Type example failed:", e); }
-      });
-    } catch (e) {
-      artTypesLoaded = false;
-      console.error("Type examples failed:", e);
-    }
-  }
 
   // ---------- Mobile filter panel toggle ----------
   document.getElementById("mobileFilterToggle").addEventListener("click", () => {
